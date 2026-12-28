@@ -1,12 +1,11 @@
 /**
  * ============================================================================
- * yaocai.58zy.vip / 58zy.vip 全栈商业系统 - Cloudflare Worker 后端主引擎 (v2.1)
+ * yaocai.58zy.vip / 58zy.vip 全栈商业系统 - Cloudflare Worker 后端主引擎 (v2.2)
  * ============================================================================
- * 升级亮点：
- * 1. 【配置优先级】所有外部密钥/通知/密码：优先用 Cloudflare 环境变量，留空自动启用网站后台 D1 数据
- * 2. 【防呆容错】自动剔除思考型大模型输出的 <think>...</think> 标签，防翻译 JSON 崩溃
- * 3. 【AI 多轮记忆】支持读取最近 6 轮聊天上下文，客户连续追问不失忆
- * 4. 【完善运维】新增删除测试询盘、失败日志一键重发、药材导入防重复报错(Upsert)、友好 404
+ * 新增升级：
+ * 1. 管理员询盘推送自动附带【一键拨号 / WhatsApp直聊 / 邮件直回】快捷链接
+ * 2. 管理员询盘推送自动附带【AI 中文大意翻译 + 意向评估 + 可复制回复草稿】
+ * （保留 v2.1 全部功能：CF变量优先/D1回退、4层AI兜底、剔除<think>、多轮对话、2小时鉴权与防刷）
  */
 
 export default {
@@ -33,7 +32,7 @@ export default {
       return handlePublicAIChat(request, env, ctx);
     }
 
-    // 3. 管理员后台 API（带 2 小时滑动续期校验）
+    // 3. 管理员后台 API（2 小时滑动续期校验）
     if (path.startsWith('/api/admin/')) {
       if (path === '/api/admin/login' && request.method === 'POST') {
         return handleAdminLogin(request, env);
@@ -90,7 +89,7 @@ export default {
 
 
 // ============================================================================
-// 模块 A：鉴权中心（严格遵守：Cloudflare 变量优先，留空启用 D1 后台数据）
+// 模块 A：鉴权中心（Cloudflare 变量优先，留空启用 D1 后台数据）
 // ============================================================================
 function envStr(env, key) {
   return typeof env[key] === 'string' ? env[key].trim() : '';
@@ -105,16 +104,13 @@ async function handleAdminLogin(request, env) {
   const envPass = envStr(env, 'ADMIN_PASSWORD');
   let passed = false;
 
-  // 优先级 1：如果 Cloudflare 变量里设置了 ADMIN_PASSWORD，优先生效
   if (envPass) {
     passed = (password === envPass);
   } else {
-    // 优先级 2：CF 变量为空 -> 读取网站后台修改并存入 D1 的密码
     const savedHash = await getSetting(env, 'admin_password_hash', '');
     if (savedHash) {
       passed = ((await sha256Hex(password || '')) === savedHash);
     } else {
-      // 优先级 3：两者都空 -> 使用初始默认密码
       passed = (password === '58zyAdmin2026!');
     }
   }
@@ -146,7 +142,6 @@ async function handleChangePassword(request, env) {
   return jsonResp({ ok: true });
 }
 
-// 统一获取 Turnstile 配置（CF 变量优先，空则取 D1）
 async function getEffectiveTurnstile(env) {
   const d1Cfg = await getSettingJson(env, 'turnstile_config', { site_key: '', secret_key: '' });
   return {
@@ -202,7 +197,6 @@ async function checkRateLimit(env, bucket, ip, maxCount, windowMs = 2 * 3600 * 1
   const key = `${bucket}:${ip}`;
   const now = Date.now();
 
-  // 每次顺便低概率清理已过期的限流旧记录，保持 D1 整洁
   if (ctx && Math.random() < 0.08) {
     ctx.waitUntil(env.DB.prepare(`DELETE FROM rate_limits WHERE reset_at < ?`).bind(now).run().catch(() => {}));
   }
@@ -221,7 +215,7 @@ async function checkRateLimit(env, bucket, ip, maxCount, windowMs = 2 * 3600 * 1
 
 
 // ============================================================================
-// 模块 B：通知通道汇总（CF 环境变量优先，留空则用 D1 网站后台通道）
+// 模块 B：通知通道汇总 + 【新升级】一键直连链接 & AI 翻译回复草稿
 // ============================================================================
 function buildEnvChannels(env) {
   const list = [];
@@ -272,12 +266,74 @@ async function getEffectiveChannels(env) {
 
   const merged = [...envChannels];
   for (const row of d1Rows || []) {
-    // 严格遵守：若同类型通道已在 CF 变量里配好，则忽略 D1 同类型重复项，优先走 CF 变量；若 CF 为空则启用 D1
     if (!envTypes.has(row.channel_type)) {
       merged.push({ name: row.name, channel_type: row.channel_type, config: safeJsonParse(row.config_json, {}) });
     }
   }
   return merged;
+}
+
+/**
+ * 【升级 1】自动生成手机一键直拨 / WhatsApp直聊 / 邮件直回 快捷链接
+ * 说明：使用纯净原始链接，确保在微信/飞书/钉钉/企微/Telegram/Bark/邮箱里全部可点击不乱码
+ */
+function buildQuickActionLinks(data) {
+  const links = [];
+  const rawPhone = (data.customer_phone || '').trim();
+  const rawEmail = (data.customer_email || '').trim();
+  const digits = rawPhone.replace(/\D/g, '');
+
+  // 仅当号码包含至少 7 位数字时，才生成电话和 WhatsApp 链接（纯微信号不乱生成无效链接）
+  if (digits.length >= 7) {
+    const isCnMobile = /^1[3-9]\d{9}$/.test(digits);
+    const dialNum = rawPhone.startsWith('+') ? `+${digits}` : (isCnMobile ? digits : `+${digits}`);
+    const waNum = isCnMobile ? `86${digits}` : digits;
+    links.push(`• 拨打电话：tel:${dialNum}`);
+    links.push(`• WhatsApp：https://wa.me/${waNum}`);
+  }
+  if (rawEmail && rawEmail.includes('@')) {
+    links.push(`• 回复邮件：mailto:${rawEmail}`);
+  }
+
+  return links.length ? `\n\n── 📲 快捷直连 ──\n${links.join('\n')}` : '';
+}
+
+/**
+ * 【升级 2】调用四层大模型池：把外语询盘自动翻译成中文 + 评估采购意向 + 拟定可直接复制的回复草稿
+ * 安全保证：任何错误都会被 try/catch 静默吞掉，绝不影响询盘正常推送
+ */
+async function generateInquiryAIBrief(env, data) {
+  const hasRealNote = data.message && data.message !== '无' && data.message !== '无补充说明';
+  const hasForeignText = /[a-zA-Z\u3040-\u30ff\uac00-\ud7af]{4,}/.test(`${data.customer_name} ${data.message}`);
+  const isNonZh = data.lang !== 'zh' || hasForeignText;
+
+  // 若是纯中文且无备注且未选品种的空白测试单，跳过以节省免费额度
+  if (!isNonZh && !hasRealNote && data.products_selected === '常规全品类') {
+    return '';
+  }
+
+  const targetLangMap = { zh: '中文', en: 'English', ja: '日本語', ko: '한국어' };
+  const replyLang = targetLangMap[data.lang] || (hasForeignText ? 'English' : '中文');
+
+  const prompt = `你是甘肃道地药材产地直供外贸销售总监。请分析下面这条刚收到的客户询盘，严格按以下 3 行简洁格式输出（总字数控制在 220 字以内，不要编造具体价格，不要写治病/医疗疗效词）：
+1. 中文大意：一句话总结客户要什么（外语内容必须精准译成中文）
+2. 意向评估：高/中/低 + 简短原因（如：明确要寄样/报FOB/大宗规格）
+3. 回复草稿（用${replyLang}）：写一段礼貌专业、留有[今日实价]占位符、可直接复制发给客户的回复
+
+客户信息：
+- 称呼/公司：${data.customer_name}
+- 采购身份：${data.buyer_role}（浏览语言：${data.lang}）
+- 意向品种：${data.products_selected}
+- 加工形态：${data.process_form}
+- 备注留言：${data.message}`;
+
+  try {
+    const res = await callLLMWith4LayerFallback(env, [{ role: 'user', content: prompt }], 0.3);
+    if (!res.text) return '';
+    return `\n\n── 🤖 AI 智能分析与回复草稿 ──\n${res.text.slice(0, 600)}\n（生成引擎：${res.provider_name}）`;
+  } catch (_) {
+    return '';
+  }
 }
 
 async function handleInquirySubmit(request, env, ctx) {
@@ -338,6 +394,10 @@ async function handleResendInquiry(request, env) {
 }
 
 async function dispatchAllNotifications(env, inquiryId, data) {
+  // 先在后台生成 AI 翻译/回复草稿（失败也会秒回空字符串，不耽误管理员通知）
+  const aiBrief = await generateInquiryAIBrief(env, data);
+  const quickLinks = buildQuickActionLinks(data);
+
   const adminTitle = `🔔 [58zy.vip 新询盘 #${inquiryId}] ${data.customer_name}`;
   const adminMarkdown = [
     `**客户称呼**：${data.customer_name}`,
@@ -348,7 +408,7 @@ async function dispatchAllNotifications(env, inquiryId, data) {
     `**加工形态**：${data.process_form}`,
     `**补充说明**：${data.message}`,
     `**来源/IP**：${data.utm_source} | ${data.ip_address}`
-  ].join('\n');
+  ].join('\n') + quickLinks + aiBrief;
 
   const channels = await getEffectiveChannels(env);
   const tasks = [];
@@ -361,6 +421,7 @@ async function dispatchAllNotifications(env, inquiryId, data) {
           .then(res => logNotify(env, inquiryId, ch.name, 'admin', res.ok ? 'success' : 'failed', res.detail))
       );
     }
+    // 客户自动回执邮件：绝对不包含 aiBrief 和内部备注，保持干净专业！
     if (ch.channel_type === 'customer_email' && data.customer_email) {
       const tpl = buildCustomerEmailTemplate(data.lang, inquiryId, data);
       tasks.push(
@@ -468,7 +529,7 @@ async function sendToChannel(type, config, title, content) {
       case 'discord': {
         const res = await fetch(config.webhook, {
           method: 'POST', headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ embeds: [{ title, description: content, color: 1088578 }] })
+          body: JSON.stringify({ embeds: [{ title, description: content.slice(0, 4000), color: 1088578 }] })
         });
         return { ok: res.ok, detail: `HTTP ${res.status}` };
       }
@@ -476,7 +537,7 @@ async function sendToChannel(type, config, title, content) {
         const cleanText = `<b>${escapeHtml(title)}</b>\n\n${escapeHtml(content.replace(/\*\*/g, ''))}`;
         const res = await fetch(`https://api.telegram.org/bot${config.bot_token}/sendMessage`, {
           method: 'POST', headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ chat_id: config.chat_id, text: cleanText, parse_mode: 'HTML' })
+          body: JSON.stringify({ chat_id: config.chat_id, text: cleanText.slice(0, 4000), parse_mode: 'HTML' })
         });
         const text = await res.text();
         return { ok: res.ok && text.includes('"ok":true'), detail: text };
@@ -485,7 +546,7 @@ async function sendToChannel(type, config, title, content) {
         const server = (config.server_url || 'https://api.day.app').replace(/\/$/, '');
         const res = await fetch(`${server}/push`, {
           method: 'POST', headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ device_key: config.device_key, title, body: content.replace(/\*\*/g, ''), group: '58zy询盘' })
+          body: JSON.stringify({ device_key: config.device_key, title, body: content.replace(/\*\*/g, '').slice(0, 1500), group: '58zy询盘' })
         });
         const text = await res.text();
         return { ok: res.ok && text.includes('"code":200'), detail: text };
@@ -533,7 +594,7 @@ async function sendEmailViaResend(config, subject, textBody) {
 
 
 // ============================================================================
-// 模块 C：四层大模型轮询兜底（Cloudflare 环境变量密钥池优先 -> D1 池 -> CF AI -> 本地兜底）
+// 模块 C：四层大模型轮询兜底（CF变量优先 -> D1池 -> CF AI -> 本地兜底）
 // ============================================================================
 function buildEnvLLMProviders(env) {
   const list = [];
@@ -551,7 +612,6 @@ function buildEnvLLMProviders(env) {
   return list;
 }
 
-// 剔除思考型大模型可能自带的 <think>...</think> 过程标签，防乱码及 JSON 解析报错
 function stripThinkTags(text) {
   return String(text || '').replace(/<think>[\s\S]*?<\/think>/gi, '').trim();
 }
@@ -563,7 +623,6 @@ async function callLLMWith4LayerFallback(env, messages, temperature = 0.35) {
     `SELECT * FROM llm_providers WHERE is_enabled = 1 ORDER BY priority ASC, id ASC`
   ).all();
 
-  // CF 变量配置的模型优先排在前面，其次是你在网页后台 D1 添加的模型
   let providers = [...envProviders, ...(d1Providers || [])];
 
   if (strategy.mode === 'round_robin' && providers.length > 1) {
@@ -623,7 +682,6 @@ async function callLLMWith4LayerFallback(env, messages, temperature = 0.35) {
     }
   }
 
-  // 第 3 层：Cloudflare 自带免费 Workers AI 兜底
   if (strategy.use_cf_ai !== false && env.AI) {
     const cfModels = ['@cf/qwen/qwen3.8-27b', '@cf/meta/llama-3.3-70b-instruct-fp8-fast'];
     for (const cfModel of cfModels) {
@@ -667,7 +725,7 @@ async function handlePublicAIChat(request, env, ctx) {
 
     try {
       const langNames = { zh: '简体中文', en: 'English', ja: '日本語', ko: '한국어' };
-      const sys = `You are the official wholesale & export assistant for Gansu Origin Herbs (yaocai.58zy.vip). Answer concisely in ${langNames[lang]} using ONLY these verified facts. Never invent prices; invite the buyer to submit the RFQ form for today's live quote & COA sample:\n${knowledge}`;
+      const sys = `You are the official wholesale & export assistant for Gansu Origin Herbs (yaocai.58zy.vip). Answer concisely in ${langNames[lang]} using ONLY these verified facts. Never invent prices or make medical claims; invite the buyer to submit the RFQ form for today's live quote & COA sample:\n${knowledge}`;
 
       const chatMsgs = [{ role: 'system', content: sys }];
       for (const h of history) {
@@ -815,7 +873,6 @@ async function handleAdminDashboard(env) {
     env.DB.prepare(`SELECT key, value FROM site_settings WHERE key != 'admin_password_hash'`).all()
   ]);
 
-  // 告诉后台网页当前哪些能力正在由 Cloudflare 环境变量优先接管（不泄漏具体密钥！）
   const envOverrides = {
     admin_password: !!envStr(env, 'ADMIN_PASSWORD'),
     turnstile: !!(envStr(env, 'TURNSTILE_SITE_KEY') && envStr(env, 'TURNSTILE_SECRET_KEY')),
@@ -824,15 +881,9 @@ async function handleAdminDashboard(env) {
   };
 
   return jsonResp({
-    ok: true,
-    env_overrides: envOverrides,
-    products: products.results,
-    coas: coas.results,
-    inquiries: inquiries.results,
-    channels: channels.results,
-    logs: logs.results,
-    llms: llms.results,
-    settings: settings.results
+    ok: true, env_overrides: envOverrides,
+    products: products.results, coas: coas.results, inquiries: inquiries.results,
+    channels: channels.results, logs: logs.results, llms: llms.results, settings: settings.results
   });
 }
 
@@ -862,8 +913,7 @@ async function handleTestNotify(request, env) {
 
 async function handleTestEnvChannel(request, env) {
   const { index } = await request.json();
-  const list = buildEnvChannels(env);
-  const ch = list[index];
+  const ch = buildEnvChannels(env)[index];
   if (!ch) return jsonResp({ ok: false, error: '未找到该 Cloudflare 变量通道' }, 404);
   const res = ch.channel_type === 'customer_email'
     ? await sendEmailViaResend({ ...ch.config, to_email: ch.config.reply_to || ch.config.from_email }, '🧪 [CF变量回执测试]', '测试成功！Cloudflare 变量配置正常。')
@@ -899,7 +949,6 @@ async function handleSaveProduct(request, env) {
     await env.DB.prepare(`UPDATE products SET slug=?, category=?, latin_name=?, image_url=?, moq=?, sort_order=?, is_published=?, i18n_json=? WHERE id=?`)
       .bind(d.slug, d.category, d.latin_name, d.image_url || '', d.moq, Number(d.sort_order || 0), d.is_published ? 1 : 0, JSON.stringify(d.i18n || {}), d.id).run();
   } else {
-    // 使用 Upsert：哪怕多次点“一键导入6大默认药材”也绝不会因 slug 冲突报错
     await env.DB.prepare(`
       INSERT INTO products (slug, category, latin_name, image_url, moq, sort_order, is_published, i18n_json)
       VALUES (?, ?, ?, ?, ?, ?, ?, ?)
