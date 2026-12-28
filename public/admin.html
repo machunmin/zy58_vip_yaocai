@@ -32,7 +32,6 @@
 
   <!-- ==================== 2. 主控制台 ==================== -->
   <div id="appView" class="hidden pb-16">
-    <!-- 顶部栏 -->
     <header class="bg-white border-b border-slate-200 sticky top-0 z-30">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 h-14 sm:h-16 flex items-center justify-between gap-2">
         <div class="flex items-center gap-2 min-w-0">
@@ -45,7 +44,6 @@
         </div>
       </div>
 
-      <!-- 手机可横向顺滑滑动的标签导航 -->
       <div class="max-w-7xl mx-auto px-3 sm:px-6 flex gap-1 overflow-x-auto border-t border-slate-100">
         <button onclick="switchTab('inquiries', this)" class="nav-tab px-3.5 py-3 text-xs sm:text-sm font-bold border-b-2 border-emerald-800 text-emerald-800 shrink-0">📩 询盘</button>
         <button onclick="switchTab('channels', this)" class="nav-tab px-3.5 py-3 text-xs sm:text-sm font-medium border-b-2 border-transparent text-slate-600 shrink-0">🔔 推送/邮件</button>
@@ -57,25 +55,43 @@
 
     <main class="max-w-7xl mx-auto px-3 sm:px-6 py-6 space-y-6">
 
-      <!-- ==================== Tab 1: 询盘管理 ==================== -->
+      <!-- ==================== Tab 1: 询盘管理（新增搜索、筛选、删除、重发） ==================== -->
       <section id="tab-inquiries" class="tab-panel space-y-4">
-        <div class="flex flex-wrap items-center justify-between gap-3 bg-white p-4 rounded-2xl border border-slate-200">
-          <div>
-            <h2 class="text-base font-bold text-slate-900">客户询盘线索</h2>
-            <p class="text-xs text-slate-500">支持手机随时跟进与导出 Excel</p>
+        <div class="bg-white p-4 rounded-2xl border border-slate-200 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h2 class="text-base font-bold text-slate-900">客户询盘线索</h2>
+              <p class="text-xs text-slate-500">支持筛选、删除测试单、一键重新推送通知及导出 Excel</p>
+            </div>
+            <button onclick="exportInquiriesCSV()" class="px-4 py-2.5 rounded-xl bg-emerald-800 hover:bg-emerald-900 text-white text-xs font-bold">
+              📥 导出 Excel (CSV)
+            </button>
           </div>
-          <button onclick="exportInquiriesCSV()" class="px-4 py-2.5 rounded-xl bg-emerald-800 hover:bg-emerald-900 text-white text-xs font-bold">
-            📥 导出 Excel (CSV)
-          </button>
+          <div class="grid sm:grid-cols-2 gap-3 pt-2 border-t border-slate-100">
+            <input type="text" id="inqSearch" oninput="renderInquiries()" placeholder="按客户称呼、电话、邮箱或品种搜索..." class="px-3 py-2 rounded-xl border border-slate-300 text-base sm:text-xs" />
+            <select id="inqFilter" onchange="renderInquiries()" class="px-3 py-2 rounded-xl border border-slate-300 bg-white text-base sm:text-xs">
+              <option value="all">全部状态</option>
+              <option value="new">🟡 新线索</option>
+              <option value="following">🔵 跟进中</option>
+              <option value="won">🟢 已成交</option>
+              <option value="invalid">⚪ 无效</option>
+            </select>
+          </div>
         </div>
         <div id="inquiriesContainer" class="space-y-3"></div>
       </section>
 
-      <!-- ==================== Tab 2: 推送渠道 + Resend邮件 + 短信 ==================== -->
+      <!-- ==================== Tab 2: 推送与邮件（显示 CF 变量接管状态） ==================== -->
       <section id="tab-channels" class="tab-panel hidden space-y-6">
+        <!-- CF 变量优先接管状态 -->
+        <div id="envChannelsCard" class="hidden bg-indigo-50 border border-indigo-200 rounded-2xl p-4 sm:p-5 space-y-3">
+          <div class="text-xs font-bold text-indigo-900">🔒 以下通道已由 Cloudflare 环境变量【优先接管】（修改请去 CF 控制台，留空则回退用下方后台配置）：</div>
+          <div id="envChannelsList" class="flex flex-wrap gap-2"></div>
+        </div>
+
         <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-6 shadow-sm">
-          <h2 class="text-base font-bold text-slate-900 mb-1">配置通知与回执渠道</h2>
-          <p class="text-xs text-slate-500 mb-4">发给你的9种机器人提醒 + Resend发邮件（默认 @mail.58zy.vip，支持设置 Reply-To 回复进你个人邮箱）</p>
+          <h2 class="text-base font-bold text-slate-900 mb-1">网站后台备用通道（当对应 Cloudflare 变量为空时自动启用）</h2>
+          <p class="text-xs text-slate-500 mb-4">支持9种机器人提醒 + Resend 邮件（默认 @mail.58zy.vip，支持 Reply-To）+ 短信网关</p>
 
           <form onsubmit="saveChannel(event)" class="space-y-4">
             <input type="hidden" id="ch_id" />
@@ -100,12 +116,12 @@
               </div>
               <div>
                 <label class="block text-xs font-semibold text-slate-700 mb-1">渠道备注名 *</label>
-                <input type="text" id="ch_name" required placeholder="例如：老板微信 / 客户回执mail.58zy.vip" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-base sm:text-sm" />
+                <input type="text" id="ch_name" required placeholder="例如：老板微信 / 客户回执" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-base sm:text-sm" />
               </div>
               <div class="flex items-end pb-1">
                 <label class="inline-flex items-center gap-2 text-sm font-medium cursor-pointer py-2">
                   <input type="checkbox" id="ch_enabled" checked class="w-5 h-5 accent-emerald-800" />
-                  <span>立即启用此渠道</span>
+                  <span>启用此渠道</span>
                 </label>
               </div>
             </div>
@@ -113,7 +129,7 @@
             <div id="chDynamicFields" class="grid sm:grid-cols-2 gap-4 p-4 rounded-xl bg-slate-50 border border-slate-200"></div>
 
             <div class="flex flex-wrap gap-3">
-              <button type="submit" class="px-5 py-3 rounded-xl bg-emerald-800 text-white text-xs font-bold">💾 保存渠道</button>
+              <button type="submit" class="px-5 py-3 rounded-xl bg-emerald-800 text-white text-xs font-bold">💾 保存到后台数据库</button>
               <button type="button" onclick="resetChannelForm()" class="px-4 py-3 rounded-xl bg-slate-100 text-slate-700 text-xs font-semibold">重置</button>
             </div>
           </form>
@@ -121,21 +137,24 @@
 
         <div id="channelsList" class="grid sm:grid-cols-2 gap-3"></div>
 
-        <!-- 手机友好的发送日志卡片 -->
         <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-6">
-          <h3 class="text-sm font-bold text-slate-900 mb-3">最近推送日志（排查失败原因）</h3>
+          <h3 class="text-sm font-bold text-slate-900 mb-3">最近推送日志（失败可去询盘页点“重发”）</h3>
           <div id="logsContainer" class="divide-y divide-slate-100 text-xs"></div>
         </div>
       </section>
 
-      <!-- ==================== Tab 3: 国内外大模型多模型轮询池 ==================== -->
+      <!-- ==================== Tab 3: 大模型密钥池 ==================== -->
       <section id="tab-llms" class="tab-panel hidden space-y-6">
-        <!-- 调度策略设置 -->
+        <div id="envLLMsCard" class="hidden bg-indigo-50 border border-indigo-200 rounded-2xl p-4 sm:p-5 space-y-2">
+          <div class="text-xs font-bold text-indigo-900">🔒 已由 Cloudflare 环境变量优先加载的大模型 Key：</div>
+          <div id="envLLMsList" class="flex flex-wrap gap-2 text-xs"></div>
+        </div>
+
         <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-6 shadow-sm space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-3">
             <div>
-              <h2 class="text-base font-bold text-slate-900">大模型轮询策略与 Cloudflare 自带兜底</h2>
-              <p class="text-xs text-slate-500 mt-0.5">支持多模型自动降级 + Cloudflare 每天 10,000 Neurons 免费算力兜底</p>
+              <h2 class="text-base font-bold text-slate-900">大模型轮询策略 &amp; Cloudflare 免费 AI 兜底</h2>
+              <p class="text-xs text-slate-500 mt-0.5">CF 变量 Key → 网页后台 Key → Cloudflare 自带免费 Workers AI → 本地词库兜底</p>
             </div>
             <button onclick="testLLMPool()" class="px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">⚡ 测试模型池连通</button>
           </div>
@@ -150,18 +169,15 @@
             <div class="flex flex-col justify-end">
               <label class="inline-flex items-center gap-2 text-sm font-medium cursor-pointer py-2.5">
                 <input type="checkbox" id="use_cf_ai" checked class="w-5 h-5 accent-indigo-600" />
-                <span>开启 Cloudflare 自带免费 Workers AI 作为最终兜底</span>
+                <span>开启 Cloudflare 自带免费 Workers AI 作为兜底</span>
               </label>
             </div>
           </div>
           <button onclick="saveLLMStrategy()" class="px-4 py-2.5 rounded-xl bg-slate-900 text-white text-xs font-bold">保存调度策略</button>
         </div>
 
-        <!-- 添加外部免费接口 -->
         <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-6 shadow-sm space-y-4">
-          <h3 class="text-base font-bold text-slate-900">添加国内外大模型 API 密钥（预留接口）</h3>
-
-          <!-- 13家主流外部平台 + 通用模板（第14家是上面自带的Cloudflare Workers AI） -->
+          <h3 class="text-base font-bold text-slate-900">在后台补充国内外大模型 API 密钥</h3>
           <div class="p-3.5 rounded-xl bg-indigo-50 border border-indigo-100 space-y-2">
             <div class="text-xs font-bold text-indigo-900">点选平台一键填入地址与参考模型（只需再粘 API Key）：</div>
             <div class="flex flex-wrap gap-1.5 text-xs">
@@ -187,7 +203,7 @@
             <div class="grid sm:grid-cols-3 gap-4">
               <div>
                 <label class="block text-xs font-semibold text-slate-700 mb-1">备注名 *</label>
-                <input type="text" id="llm_name" required placeholder="例如：1号主力-Gemini" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-base sm:text-sm" />
+                <input type="text" id="llm_name" required placeholder="例如：1号-Gemini" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-base sm:text-sm" />
               </div>
               <div>
                 <label class="block text-xs font-semibold text-slate-700 mb-1">协议类型</label>
@@ -215,15 +231,14 @@
 
             <div>
               <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
-                <label class="text-xs font-semibold text-slate-700">备用模型列表（可用逗号隔开填多个，如模型1, 模型2）*</label>
-                <button type="button" onclick="detectModels()" id="detectBtn" class="px-3 py-1 rounded-lg bg-indigo-100 text-indigo-800 text-xs font-bold hover:bg-indigo-200">
+                <label class="text-xs font-semibold text-slate-700">备用模型列表（逗号隔开填多个）*</label>
+                <button type="button" onclick="detectModels()" id="detectBtn" class="px-3 py-1 rounded-lg bg-indigo-100 text-indigo-800 text-xs font-bold">
                   🔍 自动检测当前可用模型
                 </button>
               </div>
               <input type="text" id="llm_models" required placeholder="例如：gemini-2.5-flash, gemini-2.5-flash-lite" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-base sm:text-sm font-mono" />
-              <!-- 自动拉取到的模型点选区 -->
               <div id="detectedModelsBox" class="hidden mt-2 p-3 rounded-xl bg-slate-50 border border-slate-200">
-                <div class="text-[11px] font-bold text-slate-600 mb-1.5">点击下方模型即可追加到上方列表：</div>
+                <div class="text-[11px] font-bold text-slate-600 mb-1.5">点击下方模型即可追加：</div>
                 <div id="detectedModelsList" class="flex flex-wrap gap-1.5"></div>
               </div>
             </div>
@@ -235,7 +250,7 @@
               </label>
               <div class="flex gap-2">
                 <button type="button" onclick="resetLLMForm()" class="px-4 py-2.5 rounded-xl bg-slate-100 text-xs font-semibold">重置</button>
-                <button type="submit" class="px-5 py-2.5 rounded-xl bg-emerald-800 text-white text-xs font-bold">💾 保存密钥配置</button>
+                <button type="submit" class="px-5 py-2.5 rounded-xl bg-emerald-800 text-white text-xs font-bold">💾 保存大模型</button>
               </div>
             </div>
           </form>
@@ -244,17 +259,17 @@
         <div id="llmsList" class="grid sm:grid-cols-2 gap-3"></div>
       </section>
 
-      <!-- ==================== Tab 4: 4语药材 & COA 检测报告管理 ==================== -->
+      <!-- ==================== Tab 4: 4语药材 & 手工COA管理 ==================== -->
       <section id="tab-products" class="tab-panel hidden space-y-6">
         <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-6 shadow-sm space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-3">
             <div>
-              <h2 class="text-base font-bold text-slate-900">管理四语种药材产品（中文 / EN / 日本語 / 한국어）</h2>
-              <p class="text-xs text-slate-500">填完中文后点“✨ AI 一键翻译”，自动生成英/日/韩三国专业文案</p>
+              <h2 class="text-base font-bold text-slate-900">管理四语种药材产品</h2>
+              <p class="text-xs text-slate-500">填完中文点“✨ AI 一键翻译”，自动生成英/日/韩三国文案</p>
             </div>
             <div class="flex flex-wrap gap-2">
-              <button onclick="seedDefaultHerbs()" class="px-3.5 py-2 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-900 text-xs font-bold">🌱 一键导入6大甘肃药材(4语)</button>
-              <button onclick="seedDefaultCOAs()" class="px-3.5 py-2 rounded-xl bg-emerald-100 hover:bg-emerald-200 text-emerald-900 text-xs font-bold">📋 一键导入3份COA报告样本</button>
+              <button onclick="seedDefaultHerbs()" class="px-3.5 py-2 rounded-xl bg-amber-100 text-amber-900 text-xs font-bold">🌱 导入6大药材(4语)</button>
+              <button onclick="seedDefaultCOAs()" class="px-3.5 py-2 rounded-xl bg-emerald-100 text-emerald-900 text-xs font-bold">📋 导入3份COA样本</button>
             </div>
           </div>
 
@@ -285,7 +300,7 @@
 
             <div class="grid sm:grid-cols-3 gap-3">
               <div class="sm:col-span-2">
-                <label class="block text-xs font-semibold text-slate-700 mb-1">实拍图链接 URL（留空则显示精美占位框）</label>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">实拍图链接 URL（留空则显示美观占位）</label>
                 <input type="text" id="p_img" placeholder="https://..." class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-base sm:text-sm" />
               </div>
               <div class="flex items-end pb-2">
@@ -296,12 +311,11 @@
               </div>
             </div>
 
-            <!-- 四语种折叠切换编辑器（手机上不拥挤） -->
             <div class="border border-slate-200 rounded-2xl overflow-hidden">
               <div class="bg-slate-50 px-3 py-2 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2">
                 <div class="flex flex-wrap gap-1.5">
                   <button type="button" onclick="switchLangEdit('zh', this)" class="lang-ed-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-emerald-800 text-white">🇨🇳 中文</button>
-                  <button type="button" onclick="switchLangEdit('en', this)" class="lang-ed-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-white border border-slate-300">🇺🇸 English</button>
+                  <button type="button" onclick="switchLangEdit('en', this)" class="lang-ed-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-white border border-slate-300">🇺🇸 EN</button>
                   <button type="button" onclick="switchLangEdit('ja', this)" class="lang-ed-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-white border border-slate-300">🇯🇵 日本語</button>
                   <button type="button" onclick="switchLangEdit('ko', this)" class="lang-ed-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-white border border-slate-300">🇰🇷 한국어</button>
                 </div>
@@ -313,8 +327,8 @@
               <div id="langPanel-zh" class="lang-ed-panel p-4 space-y-3">
                 <input type="text" id="p_zh_name" required placeholder="中文名称（如：岷县当归）" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-base sm:text-sm" />
                 <div class="grid sm:grid-cols-2 gap-3">
-                  <input type="text" id="p_zh_badge" placeholder="标签（如：地理标志 · 无硫）" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-base sm:text-sm" />
-                  <input type="text" id="p_zh_region" placeholder="主产区（如：甘肃定西·岷县）" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-base sm:text-sm" />
+                  <input type="text" id="p_zh_badge" placeholder="标签（地理标志 · 无硫）" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-base sm:text-sm" />
+                  <input type="text" id="p_zh_region" placeholder="主产区（甘肃定西·岷县）" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-base sm:text-sm" />
                 </div>
                 <textarea id="p_zh_desc" rows="2" placeholder="中文卖点与规格简介..." class="w-full px-3 py-2 rounded-xl border border-slate-300 text-base sm:text-sm"></textarea>
                 <input type="text" id="p_zh_seoTitle" placeholder="中文 SEO 标题" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm" />
@@ -323,7 +337,7 @@
               <div id="langPanel-en" class="lang-ed-panel hidden p-4 space-y-3">
                 <input type="text" id="p_en_name" placeholder="English Name" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-base sm:text-sm" />
                 <div class="grid sm:grid-cols-2 gap-3">
-                  <input type="text" id="p_en_badge" placeholder="Badge (Sulfur-Free · GAP)" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-base sm:text-sm" />
+                  <input type="text" id="p_en_badge" placeholder="Badge" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-base sm:text-sm" />
                   <input type="text" id="p_en_region" placeholder="Origin" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-base sm:text-sm" />
                 </div>
                 <textarea id="p_en_desc" rows="2" placeholder="English short description..." class="w-full px-3 py-2 rounded-xl border border-slate-300 text-base sm:text-sm"></textarea>
@@ -333,7 +347,7 @@
               <div id="langPanel-ja" class="lang-ed-panel hidden p-4 space-y-3">
                 <input type="text" id="p_ja_name" placeholder="日本語商品名" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-base sm:text-sm" />
                 <div class="grid sm:grid-cols-2 gap-3">
-                  <input type="text" id="p_ja_badge" placeholder="タグ（無硫黄・GAP産地）" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-base sm:text-sm" />
+                  <input type="text" id="p_ja_badge" placeholder="タグ" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-base sm:text-sm" />
                   <input type="text" id="p_ja_region" placeholder="原産地" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-base sm:text-sm" />
                 </div>
                 <textarea id="p_ja_desc" rows="2" placeholder="日本語の説明..." class="w-full px-3 py-2 rounded-xl border border-slate-300 text-base sm:text-sm"></textarea>
@@ -343,7 +357,7 @@
               <div id="langPanel-ko" class="lang-ed-panel hidden p-4 space-y-3">
                 <input type="text" id="p_ko_name" placeholder="한국어 상품명" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-base sm:text-sm" />
                 <div class="grid sm:grid-cols-2 gap-3">
-                  <input type="text" id="p_ko_badge" placeholder="태그 (무유황·GAP)" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-base sm:text-sm" />
+                  <input type="text" id="p_ko_badge" placeholder="태그" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-base sm:text-sm" />
                   <input type="text" id="p_ko_region" placeholder="원산지" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-base sm:text-sm" />
                 </div>
                 <textarea id="p_ko_desc" rows="2" placeholder="한국어 설명..." class="w-full px-3 py-2 rounded-xl border border-slate-300 text-base sm:text-sm"></textarea>
@@ -359,30 +373,55 @@
         </div>
 
         <div id="productsList" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
-        <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-6">
-          <h3 class="text-sm font-bold text-slate-900 mb-3">已发布的 COA 检验报告（可在上方一键导入样本）</h3>
-          <div id="coasList" class="grid sm:grid-cols-3 gap-3 text-xs"></div>
+
+        <!-- 新增：COA 检验报告手工添加与编辑表单 -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-6 shadow-sm space-y-4">
+          <h3 class="text-base font-bold text-slate-900">📋 新增 / 编辑第三方检测报告 (COA)</h3>
+          <form onsubmit="saveCOA(event)" class="space-y-3">
+            <input type="hidden" id="coa_id" />
+            <div class="grid sm:grid-cols-3 gap-3">
+              <input type="text" id="coa_batch" required placeholder="批次号（如 BATCH-GS-202612）*" class="px-3 py-2 rounded-xl border border-slate-300 text-base sm:text-xs font-mono" />
+              <input type="text" id="coa_slug" placeholder="关联药材Slug（选填，如 minxian-danggui）" class="px-3 py-2 rounded-xl border border-slate-300 text-base sm:text-xs font-mono" />
+              <input type="text" id="coa_file" placeholder="红章扫描件图片或PDF链接（选填）" class="px-3 py-2 rounded-xl border border-slate-300 text-base sm:text-xs" />
+            </div>
+            <div class="grid sm:grid-cols-2 gap-3">
+              <input type="text" id="coa_zh_title" required placeholder="中文报告标题（如：2026新货无硫当归批检报告）*" class="px-3 py-2 rounded-xl border border-slate-300 text-base sm:text-xs" />
+              <input type="text" id="coa_en_title" placeholder="English Title (e.g., Batch COA - Dong Quai)" class="px-3 py-2 rounded-xl border border-slate-300 text-base sm:text-xs" />
+              <input type="text" id="coa_zh_sum" placeholder="中文亮点摘要（如：二氧化硫未检出｜47项农残合格）" class="px-3 py-2 rounded-xl border border-slate-300 text-base sm:text-xs" />
+              <input type="text" id="coa_en_sum" placeholder="English Summary (SO2 ND | Pesticides Pass)" class="px-3 py-2 rounded-xl border border-slate-300 text-base sm:text-xs" />
+            </div>
+            <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-2 text-xs">
+              <div class="font-bold text-slate-700">核心检测指标（填写 3 项即可，无需写代码）：</div>
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-2"><input id="r1_0" value="二氧化硫(SO₂)" class="px-2 py-1.5 rounded border bg-white" /><input id="r1_1" value="ChP 2331" class="px-2 py-1.5 rounded border bg-white" /><input id="r1_2" value="≤10 mg/kg" class="px-2 py-1.5 rounded border bg-white" /><input id="r1_3" value="未检出(ND)" class="px-2 py-1.5 rounded border bg-white font-bold text-emerald-700" /></div>
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-2"><input id="r2_0" value="禁用农残(47项)" class="px-2 py-1.5 rounded border bg-white" /><input id="r2_1" value="GC/LC-MS" class="px-2 py-1.5 rounded border bg-white" /><input id="r2_2" value="不得检出" class="px-2 py-1.5 rounded border bg-white" /><input id="r2_3" value="全部合格" class="px-2 py-1.5 rounded border bg-white font-bold text-emerald-700" /></div>
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-2"><input id="r3_0" value="水分控制" class="px-2 py-1.5 rounded border bg-white" /><input id="r3_1" value="ChP 0832" class="px-2 py-1.5 rounded border bg-white" /><input id="r3_2" value="≤12.0%" class="px-2 py-1.5 rounded border bg-white" /><input id="r3_3" value="10.2% 合格" class="px-2 py-1.5 rounded border bg-white font-bold text-emerald-700" /></div>
+            </div>
+            <div class="flex gap-2">
+              <button type="submit" class="px-4 py-2.5 rounded-xl bg-emerald-800 text-white text-xs font-bold">💾 保存 COA 报告</button>
+              <button type="button" onclick="resetCOAForm()" class="px-4 py-2.5 rounded-xl bg-slate-100 text-xs">重置</button>
+            </div>
+          </form>
+          <div id="coasList" class="grid sm:grid-cols-3 gap-3 text-xs pt-3 border-t border-slate-100"></div>
         </div>
       </section>
 
-      <!-- ==================== Tab 5: 安全防刷(Turnstile) · 改密 · 公告 · 备份 ==================== -->
+      <!-- ==================== Tab 5: 安全防刷 · 改密 · 公告 · 备份 ==================== -->
       <section id="tab-settings" class="tab-panel hidden space-y-6">
-        <!-- 1. Turnstile 预留配置（2小时访客免检机制） -->
         <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-6 shadow-sm space-y-4">
-          <div>
-            <h2 class="text-base font-bold text-slate-900">🛡️ Cloudflare Turnstile 人机验证接口（预留开关）</h2>
-            <p class="text-xs text-slate-500 mt-1">留空则不弹窗；填入后自动开启，且访客验证通过一次后享有 2 小时免重复验证通行证，防恶意刷空 Resend 和免费大模型。</p>
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h2 class="text-base font-bold text-slate-900">🛡️ Cloudflare Turnstile 人机验证接口</h2>
+            <span id="tsEnvBadge" class="hidden px-2.5 py-1 rounded-lg bg-indigo-100 text-indigo-800 text-xs font-bold">🔒 已由 CF 变量优先接管</span>
           </div>
+          <p class="text-xs text-slate-500">留空则不弹窗；填入后开启，访客通过一次即获 2 小时免重复验证通行证。</p>
           <div class="grid sm:grid-cols-2 gap-4">
-            <input type="text" id="ts_site_key" placeholder="Turnstile Site Key (0x4AAAA...，可先留空)" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-base sm:text-sm font-mono" />
-            <input type="password" id="ts_secret_key" placeholder="Turnstile Secret Key (0x4AAAA...，可先留空)" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-base sm:text-sm font-mono" />
+            <input type="text" id="ts_site_key" placeholder="Turnstile Site Key (0x4AAAA...)" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-base sm:text-sm font-mono" />
+            <input type="password" id="ts_secret_key" placeholder="Turnstile Secret Key (0x4AAAA...)" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-base sm:text-sm font-mono" />
           </div>
           <button onclick="saveTurnstile()" class="px-5 py-2.5 rounded-xl bg-emerald-800 text-white text-xs font-bold">💾 保存 Turnstile 配置</button>
         </div>
 
-        <!-- 2. 四语顶部公告 -->
         <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-6 shadow-sm space-y-4">
-          <h2 class="text-base font-bold text-slate-900">📢 四语顶部公告横幅（春节休假/参展/新货季通知）</h2>
+          <h2 class="text-base font-bold text-slate-900">📢 四语顶部公告横幅</h2>
           <div class="grid sm:grid-cols-2 gap-3">
             <input type="text" id="ann_zh" placeholder="中文顶部公告..." class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-base sm:text-sm" />
             <input type="text" id="ann_en" placeholder="English top banner..." class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-base sm:text-sm" />
@@ -392,22 +431,23 @@
           <button onclick="saveAnnouncement()" class="px-5 py-2.5 rounded-xl bg-emerald-800 text-white text-xs font-bold">💾 保存四语公告</button>
         </div>
 
-        <!-- 3. 前台联系方式（悬浮微信/WhatsApp/电话） -->
         <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-6 shadow-sm space-y-4">
-          <h2 class="text-base font-bold text-slate-900">📞 公开联系方式（显示在前台底部与悬浮联系条）</h2>
+          <h2 class="text-base font-bold text-slate-900">📞 公开联系方式（显示在页脚）</h2>
           <div class="grid sm:grid-cols-2 gap-3">
             <input type="text" id="sc_phone" placeholder="联系电话（如 +86 138-xxxx-xxxx）" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-base sm:text-sm" />
-            <input type="text" id="sc_wechat" placeholder="微信号（如 GansuHerbs88）" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-base sm:text-sm" />
-            <input type="text" id="sc_whatsapp" placeholder="WhatsApp 号码（不带+号，如 8613800000000）" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-base sm:text-sm" />
-            <input type="text" id="sc_email" placeholder="对外展示邮箱（如 sales@mail.58zy.vip）" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-base sm:text-sm" />
+            <input type="text" id="sc_wechat" placeholder="微信号" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-base sm:text-sm" />
+            <input type="text" id="sc_whatsapp" placeholder="WhatsApp 号码（不带+，如 8613800000000）" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-base sm:text-sm" />
+            <input type="text" id="sc_email" placeholder="对外邮箱（如 sales@mail.58zy.vip）" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-base sm:text-sm" />
           </div>
           <button onclick="saveSiteContact()" class="px-5 py-2.5 rounded-xl bg-emerald-800 text-white text-xs font-bold">💾 保存联系方式</button>
         </div>
 
-        <!-- 4. 修改后台密码（永久存入 D1 数据库，重部署永不丢失） & 备份 -->
         <div class="grid sm:grid-cols-2 gap-4">
           <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-6 shadow-sm space-y-3">
-            <h2 class="text-base font-bold text-slate-900">🔑 修改管理密码（永久存D1防丢失）</h2>
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h2 class="text-base font-bold text-slate-900">🔑 修改管理密码（存D1防丢）</h2>
+              <span id="passEnvBadge" class="hidden px-2 py-0.5 rounded bg-indigo-100 text-indigo-800 text-[11px] font-bold">🔒 CF 变量接管中</span>
+            </div>
             <input type="password" id="new_admin_pass" placeholder="输入新密码（至少6位）" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-base sm:text-sm" />
             <button onclick="changeAdminPassword()" class="px-5 py-2.5 rounded-xl bg-slate-900 text-white text-xs font-bold">更新并锁定新密码</button>
           </div>
@@ -425,7 +465,7 @@
   </div>
 
   <script>
-    let STATE = { products: [], coas: [], inquiries: [], channels: [], logs: [], llms: [], settings: [] };
+    let STATE = { env_overrides: {}, products: [], coas: [], inquiries: [], channels: [], logs: [], llms: [], settings: [] };
     const TOKEN_KEY = 'zy58_admin_token_v2';
 
     function getToken() { return localStorage.getItem(TOKEN_KEY) || ''; }
@@ -434,7 +474,6 @@
       const opts = { method, headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + getToken() } };
       if (body) opts.body = JSON.stringify(body);
       const res = await fetch(url, opts);
-      // 自动接住后端签发的 2 小时续期 Token
       const renewed = res.headers.get('X-Renewed-Token');
       if (renewed) localStorage.setItem(TOKEN_KEY, renewed);
       if (res.status === 401) { logout(); throw new Error('登录已过期'); }
@@ -455,7 +494,7 @@
         localStorage.setItem(TOKEN_KEY, data.token);
         showApp();
       } catch {
-        errBox.textContent = '请求失败，请检查 Worker 是否部署成功';
+        errBox.textContent = '请求失败，请检查 Worker 与 D1 数据库绑定';
         errBox.classList.remove('hidden');
       }
     }
@@ -478,6 +517,7 @@
         const data = await api('/api/admin/dashboard');
         if (!data.ok) return;
         STATE = data;
+        renderEnvBadges();
         renderInquiries();
         renderChannelsList();
         renderLogsList();
@@ -499,14 +539,51 @@
       btn.classList.add('border-emerald-800', 'text-emerald-800', 'font-bold');
     }
 
-    // ==================== 1. 询盘渲染与导出 ====================
+    // ==================== CF 变量优先接管状态展示 ====================
+    function renderEnvBadges() {
+      const ov = STATE.env_overrides || {};
+      const chCard = document.getElementById('envChannelsCard');
+      if (ov.channels && ov.channels.length) {
+        chCard.classList.remove('hidden');
+        document.getElementById('envChannelsList').innerHTML = ov.channels.map((name, idx) =>
+          `<button onclick="testEnvChannel(${idx})" class="px-3 py-1.5 rounded-xl bg-white border border-indigo-200 text-xs font-bold text-indigo-900 hover:bg-indigo-600 hover:text-white transition">${esc(name)} · 点此测试</button>`
+        ).join('');
+      } else chCard.classList.add('hidden');
+
+      const llmCard = document.getElementById('envLLMsCard');
+      if (ov.llms && ov.llms.length) {
+        llmCard.classList.remove('hidden');
+        document.getElementById('envLLMsList').innerHTML = ov.llms.map(s =>
+          `<span class="px-2.5 py-1 rounded-lg bg-white border border-indigo-200 text-indigo-900 font-mono">${esc(s)}</span>`
+        ).join('');
+      } else llmCard.classList.add('hidden');
+
+      document.getElementById('tsEnvBadge').classList.toggle('hidden', !ov.turnstile);
+      document.getElementById('passEnvBadge').classList.toggle('hidden', !ov.admin_password);
+    }
+
+    async function testEnvChannel(index) {
+      const res = await api('/api/admin/test-env-channel', 'POST', { index });
+      alert(res.ok ? '✅ CF 变量通道测试成功！' : '❌ 发送失败：' + res.detail);
+      loadDashboard();
+    }
+
+    // ==================== 1. 询盘管理（筛选+重发+删除） ====================
     function renderInquiries() {
+      const kw = (document.getElementById('inqSearch').value || '').toLowerCase();
+      const st = document.getElementById('inqFilter').value;
+      const list = STATE.inquiries.filter(q => {
+        if (st !== 'all' && q.status !== st) return false;
+        if (!kw) return true;
+        return `${q.customer_name} ${q.customer_phone} ${q.customer_email} ${q.products_selected}`.toLowerCase().includes(kw);
+      });
+
       const box = document.getElementById('inquiriesContainer');
-      if (!STATE.inquiries.length) {
-        box.innerHTML = `<div class="bg-white p-8 rounded-2xl border border-slate-200 text-center text-sm text-slate-500">暂无询盘线索。</div>`;
+      if (!list.length) {
+        box.innerHTML = `<div class="bg-white p-8 rounded-2xl border border-slate-200 text-center text-sm text-slate-500">没有匹配的询盘记录。</div>`;
         return;
       }
-      box.innerHTML = STATE.inquiries.map(q => `
+      box.innerHTML = list.map(q => `
         <div class="bg-white rounded-2xl border border-slate-200 p-4 space-y-2.5 shadow-sm">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div class="flex flex-wrap items-center gap-2">
@@ -528,8 +605,10 @@
               <option value="won" ${q.status==='won'?'selected':''}>🟢 已成交</option>
               <option value="invalid" ${q.status==='invalid'?'selected':''}>⚪ 无效</option>
             </select>
-            <input type="text" id="inq_note_${q.id}" value="${esc(q.admin_note || '')}" placeholder="跟进备注..." class="flex-1 min-w-[140px] px-3 py-2 rounded-xl border border-slate-300 text-xs" />
-            <button onclick="updateInquiry(${q.id})" class="px-4 py-2 rounded-xl bg-slate-900 text-white text-xs font-bold">保存</button>
+            <input type="text" id="inq_note_${q.id}" value="${esc(q.admin_note || '')}" placeholder="跟进备注..." class="flex-1 min-w-[120px] px-3 py-2 rounded-xl border border-slate-300 text-xs" />
+            <button onclick="updateInquiry(${q.id})" class="px-3.5 py-2 rounded-xl bg-slate-900 text-white text-xs font-bold">保存</button>
+            <button onclick="resendInquiry(${q.id})" class="px-3 py-2 rounded-xl bg-indigo-50 text-indigo-700 text-xs font-bold">重发通知</button>
+            <button onclick="delItem('/api/admin/inquiries/delete', ${q.id})" class="px-3 py-2 rounded-xl text-red-600 hover:bg-red-50 text-xs font-medium">删除</button>
           </div>
         </div>
       `).join('');
@@ -539,7 +618,14 @@
       await api('/api/admin/inquiries/update', 'POST', {
         id, status: document.getElementById('inq_status_' + id).value, admin_note: document.getElementById('inq_note_' + id).value
       });
-      alert('已保存跟进状态');
+      alert('跟进状态已保存');
+    }
+
+    async function resendInquiry(id) {
+      if (!confirm('确定要重新向所有已启用通道推送这条询盘通知吗？')) return;
+      await api('/api/admin/resend-inquiry', 'POST', { id });
+      alert('已触发重发！请查看推送日志确认结果');
+      loadDashboard();
     }
 
     function exportInquiriesCSV() {
@@ -552,10 +638,10 @@
       a.click();
     }
 
-    // ==================== 2. 11+种通知渠道配置 ====================
+    // ==================== 2. 推送渠道管理 ====================
     const CHANNEL_SCHEMAS = {
       pushplus: [{ k: 'token', l: 'PushPlus Token', p: 'pushplus.plus 扫码获取' }],
-      serverchan: [{ k: 'sendkey', l: 'Server酱 SendKey', p: '支持 SCT / sctp / scx- 全部版本' }],
+      serverchan: [{ k: 'sendkey', l: 'Server酱 SendKey', p: '支持 SCT / sctp / scx- 全系列' }],
       dingtalk: [{ k: 'webhook', l: '钉钉 Webhook URL', p: 'https://oapi.dingtalk.com/robot/send?access_token=...' }, { k: 'secret', l: '加签 Secret（选填）', p: 'SEC 开头的密钥' }],
       wecom: [{ k: 'webhook', l: '企业微信 Webhook URL', p: 'https://qyapi.weixin.qq.com/cgi-bin/webhook/send?key=...' }],
       feishu: [{ k: 'webhook', l: '飞书 Webhook URL', p: 'https://open.feishu.cn/open-apis/bot/v2/hook/...' }, { k: 'secret', l: '签名校验 Secret（选填）', p: '开启签名校验时填入' }],
@@ -564,18 +650,18 @@
       bark: [{ k: 'device_key', l: 'Bark Device Key', p: '苹果 Bark App 里的 Key' }, { k: 'server_url', l: '服务器地址', p: 'https://api.day.app', d: 'https://api.day.app' }],
       email_resend: [
         { k: 'api_key', l: 'Resend API Key', p: 're_xxxx' },
-        { k: 'from_email', l: '发件邮箱（固定用 mail.58zy.vip）', p: 'noreply@mail.58zy.vip', d: 'noreply@mail.58zy.vip' },
-        { k: 'to_email', l: '管理员收件邮箱', p: '你的QQ/163/Gmail邮箱' },
-        { k: 'reply_to', l: 'Reply-To 回复邮箱（选填）', p: '直接填你的常用个人邮箱' }
+        { k: 'from_email', l: '发件邮箱（mail.58zy.vip）', p: 'noreply@mail.58zy.vip', d: 'noreply@mail.58zy.vip' },
+        { k: 'to_email', l: '管理员收件邮箱', p: '你的QQ/163/Gmail' },
+        { k: 'reply_to', l: 'Reply-To 回复邮箱（选填）', p: '你的常用个人邮箱' }
       ],
       customer_email: [
-        { k: 'api_key', l: 'Resend API Key', p: 're_xxxx（按客户语言自动发4语回执）' },
-        { k: 'from_email', l: '发件邮箱（固定用 mail.58zy.vip）', p: 'sales@mail.58zy.vip', d: 'sales@mail.58zy.vip' },
-        { k: 'reply_to', l: '客户点“回复”后转发进哪里的邮箱 *', p: '填你常用的 QQ / 163 / Gmail 邮箱' }
+        { k: 'api_key', l: 'Resend API Key', p: 're_xxxx' },
+        { k: 'from_email', l: '发件邮箱（mail.58zy.vip）', p: 'sales@mail.58zy.vip', d: 'sales@mail.58zy.vip' },
+        { k: 'reply_to', l: '客户点“回复”后转发进哪里的邮箱 *', p: '填你常用的 QQ / 163 / Gmail' }
       ],
       sms_webhook: [{ k: 'webhook', l: '短信接口 POST URL', p: 'https://...' }, { k: 'headers_json', l: '请求头 JSON', p: '{}', d: '{}' }, { k: 'body_template', l: 'JSON 模板', p: '{"title":"{{title}}","content":"{{content}}"}', d: '{"title":"{{title}}","content":"{{content}}"}' }],
-      customer_sms: [{ k: 'webhook', l: '客户回执短信网关 URL', p: 'https://...' }, { k: 'headers_json', l: '请求头 JSON', p: '{}', d: '{}' }, { k: 'body_template', l: 'JSON 模板 ({{phone}} {{name}} {{inquiry_id}})', p: '{"mobile":"{{phone}}","name":"{{name}}"}', d: '{"mobile":"{{phone}}","name":"{{name}}"}' }],
-      custom_json: [{ k: 'webhook', l: 'POST URL', p: 'https://...' }, { k: 'headers_json', l: '请求头 JSON', p: '{}', d: '{}' }, { k: 'body_template', l: 'JSON 模板 ({{title}} {{content}})', p: '{"title":"{{title}}","content":"{{content}}"}', d: '{"title":"{{title}}","content":"{{content}}"}' }]
+      customer_sms: [{ k: 'webhook', l: '客户回执短信网关 URL', p: 'https://...' }, { k: 'headers_json', l: '请求头 JSON', p: '{}', d: '{}' }, { k: 'body_template', l: 'JSON 模板', p: '{"mobile":"{{phone}}","name":"{{name}}"}', d: '{"mobile":"{{phone}}","name":"{{name}}"}' }],
+      custom_json: [{ k: 'webhook', l: 'POST URL', p: 'https://...' }, { k: 'headers_json', l: '请求头 JSON', p: '{}', d: '{}' }, { k: 'body_template', l: 'JSON 模板', p: '{"title":"{{title}}","content":"{{content}}"}', d: '{"title":"{{title}}","content":"{{content}}"}' }]
     };
 
     function renderChannelFields(existing = {}) {
@@ -622,7 +708,7 @@
 
     async function testChannel(id) {
       const res = await api('/api/admin/test-notify', 'POST', { id });
-      alert(res.ok ? '✅ 测试成功！请查看微信/群/邮箱' : '❌ 失败：' + res.detail);
+      alert(res.ok ? '✅ 测试成功！请检查手机/群/邮箱' : '❌ 失败：' + res.detail);
       loadDashboard();
     }
 
@@ -635,7 +721,7 @@
             <span class="px-2 py-0.5 rounded text-[11px] font-bold ${ch.is_enabled ? 'bg-emerald-100 text-emerald-800' : 'bg-slate-200 text-slate-500'}">${ch.is_enabled ? '已启用' : '停用'}</span>
           </div>
           <div class="flex gap-2 text-xs">
-            <button onclick="testChannel(${ch.id})" class="px-3 py-2 rounded-lg bg-indigo-50 text-indigo-700 font-bold">测试发送</button>
+            <button onclick="testChannel(${ch.id})" class="px-3 py-2 rounded-lg bg-indigo-50 text-indigo-700 font-bold">测试</button>
             <button onclick="editChannel(${ch.id})" class="px-3 py-2 rounded-lg bg-slate-100 font-medium">编辑</button>
             <button onclick="delItem('/api/admin/channels/delete', ${ch.id})" class="px-3 py-2 rounded-lg text-red-600">删除</button>
           </div>
@@ -656,14 +742,14 @@
       `).join('') || '<div class="text-slate-400 py-4 text-center">暂无发送日志</div>';
     }
 
-    // ==================== 3. 大模型池与模型探测 ====================
+    // ==================== 3. 大模型池与探测 ====================
     const LLM_PRESETS = {
       zhipu: { name: '智谱GLM(免费)', type: 'openai_compatible', url: 'https://open.bigmodel.cn/api/paas/v4/chat/completions', models: 'glm-4-flash, glm-4-air' },
       siliconflow: { name: '硅基流动(免费)', type: 'openai_compatible', url: 'https://api.siliconflow.cn/v1/chat/completions', models: 'Qwen/Qwen2.5-7B-Instruct, THUDM/glm-4-9b-chat' },
       deepseek: { name: 'DeepSeek', type: 'openai_compatible', url: 'https://api.deepseek.com/chat/completions', models: 'deepseek-chat' },
       qwen: { name: '通义千问', type: 'openai_compatible', url: 'https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions', models: 'qwen-plus, qwen-turbo' },
       kimi: { name: 'Kimi月之暗面', type: 'openai_compatible', url: 'https://api.moonshot.cn/v1/chat/completions', models: 'moonshot-v1-8k' },
-      doubao: { name: '火山豆包', type: 'openai_compatible', url: 'https://ark.cn-beijing.volces.com/api/v3/chat/completions', models: '请填入你的推理接入点ep-xxx' },
+      doubao: { name: '火山豆包', type: 'openai_compatible', url: 'https://ark.cn-beijing.volces.com/api/v3/chat/completions', models: '填写推理接入点ep-xxx' },
       hunyuan: { name: '腾讯混元', type: 'openai_compatible', url: 'https://api.hunyuan.cloud.tencent.com/v1/chat/completions', models: 'hunyuan-lite, hunyuan-standard' },
       baidu: { name: '百度千帆V2', type: 'openai_compatible', url: 'https://qianfan.baidubce.com/v2/chat/completions', models: 'ernie-speed-128k, ernie-lite-8k' },
       spark: { name: '讯飞星火', type: 'openai_compatible', url: 'https://spark-api-open.xf-yun.com/v1/chat/completions', models: 'lite, generalv3.5' },
@@ -693,13 +779,11 @@
           api_key: document.getElementById('llm_key').value.trim()
         });
         if (!res.ok) return alert(res.error);
-        const box = document.getElementById('detectedModelsBox');
-        const list = document.getElementById('detectedModelsList');
-        list.innerHTML = res.models.map(m => `<button type="button" onclick="appendModel('${esc(m)}')" class="px-2.5 py-1 rounded bg-white border border-indigo-200 text-[11px] font-mono hover:bg-indigo-600 hover:text-white">${esc(m)}</button>`).join('');
-        box.classList.remove('hidden');
-      } finally {
-        btn.textContent = '🔍 自动检测当前可用模型';
-      }
+        document.getElementById('detectedModelsList').innerHTML = res.models.map(m =>
+          `<button type="button" onclick="appendModel('${esc(m)}')" class="px-2.5 py-1 rounded bg-white border border-indigo-200 text-[11px] font-mono hover:bg-indigo-600 hover:text-white">${esc(m)}</button>`
+        ).join('');
+        document.getElementById('detectedModelsBox').classList.remove('hidden');
+      } finally { btn.textContent = '🔍 自动检测当前可用模型'; }
     }
 
     function appendModel(m) {
@@ -755,7 +839,7 @@
 
     async function testLLMPool() {
       const res = await api('/api/admin/test-llm', 'POST', {});
-      alert(res.ok ? `✅ 调用成功！当前响应：【${res.provider}】\n模型：${res.model}\n回复：${res.reply}` : '❌ 测试失败：' + res.error);
+      alert(res.ok ? `✅ 调用成功！响应：【${res.provider}】\n模型：${res.model}\n回复：${res.reply}` : '❌ 失败：' + res.error);
       loadDashboard();
     }
 
@@ -773,13 +857,13 @@
             </div>
           </div>
           <div class="text-xs font-mono text-slate-600 break-all">模型：${esc(m.models_csv)}</div>
-          <div class="text-xs text-slate-400">成功调用 ${m.success_count || 0} 次</div>
+          <div class="text-xs text-slate-400">成功 ${m.success_count || 0} 次</div>
           ${m.last_error ? `<div class="text-xs text-red-600 bg-red-50 p-2 rounded-lg break-all">${esc(m.last_error)}</div>` : ''}
         </div>
       `).join('');
     }
 
-    // ==================== 4. 4语药材与 COA 管理 ====================
+    // ==================== 4. 药材与 COA 手工编辑 ====================
     function switchLangEdit(lang, btn) {
       document.querySelectorAll('.lang-ed-panel').forEach(p => p.classList.add('hidden'));
       document.getElementById('langPanel-' + lang).classList.remove('hidden');
@@ -796,8 +880,7 @@
       const zh_desc = document.getElementById('p_zh_desc').value;
       if (!zh_name) return alert('请先填好中文名称和简介');
       const btn = document.getElementById('aiTransBtn');
-      btn.textContent = '⏳ AI 翻译三语中...';
-      btn.disabled = true;
+      btn.textContent = '⏳ 翻译中...'; btn.disabled = true;
       try {
         const res = await api('/api/admin/ai-translate', 'POST', {
           zh_name, zh_region: document.getElementById('p_zh_region').value, zh_desc, latin_name: document.getElementById('p_latin').value
@@ -813,13 +896,9 @@
             document.getElementById(`p_${l}_seoTitle`).value = obj[l].seoTitle || '';
           }
         });
-        alert(`✅ 已由【${res.provider}】完成英文、日文、韩文三套翻译！可点上方页签检查`);
-      } catch (err) {
-        alert('翻译失败：' + err.message);
-      } finally {
-        btn.textContent = '✨ AI 一键生成英/日/韩三语';
-        btn.disabled = false;
-      }
+        alert(`✅ 已由【${res.provider}】生成英/日/韩三语！`);
+      } catch (err) { alert('翻译失败：' + err.message); }
+      finally { btn.textContent = '✨ AI 一键生成英/日/韩三语'; btn.disabled = false; }
     }
 
     async function saveProduct(e) {
@@ -827,22 +906,16 @@
       const i18n = {};
       ['zh', 'en', 'ja', 'ko'].forEach(l => {
         i18n[l] = {
-          name: document.getElementById(`p_${l}_name`).value,
-          badge: document.getElementById(`p_${l}_badge`).value,
-          region: document.getElementById(`p_${l}_region`).value,
-          shortDesc: document.getElementById(`p_${l}_desc`).value,
+          name: document.getElementById(`p_${l}_name`).value, badge: document.getElementById(`p_${l}_badge`).value,
+          region: document.getElementById(`p_${l}_region`).value, shortDesc: document.getElementById(`p_${l}_desc`).value,
           seoTitle: document.getElementById(`p_${l}_seoTitle`).value
         };
       });
       await api('/api/admin/products', 'POST', {
-        id: document.getElementById('p_id').value || null,
-        slug: document.getElementById('p_slug').value.trim(),
-        category: document.getElementById('p_cat').value,
-        latin_name: document.getElementById('p_latin').value.trim(),
-        image_url: document.getElementById('p_img').value.trim(),
-        moq: document.getElementById('p_moq').value.trim(),
-        is_published: document.getElementById('p_pub').checked,
-        i18n
+        id: document.getElementById('p_id').value || null, slug: document.getElementById('p_slug').value.trim(),
+        category: document.getElementById('p_cat').value, latin_name: document.getElementById('p_latin').value.trim(),
+        image_url: document.getElementById('p_img').value.trim(), moq: document.getElementById('p_moq').value.trim(),
+        is_published: document.getElementById('p_pub').checked, i18n
       });
       resetProductForm();
       loadDashboard();
@@ -895,23 +968,73 @@
       }).join('');
     }
 
+    async function saveCOA(e) {
+      e.preventDefault();
+      const rows = [1, 2, 3].map(i => [0, 1, 2, 3].map(j => document.getElementById(`r${i}_${j}`).value.trim()));
+      const zhT = document.getElementById('coa_zh_title').value.trim();
+      const enT = document.getElementById('coa_en_title').value.trim() || zhT;
+      const zhS = document.getElementById('coa_zh_sum').value.trim();
+      const enS = document.getElementById('coa_en_sum').value.trim() || zhS;
+
+      await api('/api/admin/coas', 'POST', {
+        id: document.getElementById('coa_id').value || null,
+        batch_no: document.getElementById('coa_batch').value.trim(),
+        product_slug: document.getElementById('coa_slug').value.trim(),
+        file_url: document.getElementById('coa_file').value.trim(),
+        is_published: true,
+        i18n: {
+          zh: { title: zhT, summary: zhS, rows },
+          en: { title: enT, summary: enS, rows },
+          ja: { title: enT, summary: enS, rows },
+          ko: { title: enT, summary: enS, rows }
+        }
+      });
+      resetCOAForm();
+      loadDashboard();
+    }
+
+    function editCOA(id) {
+      const c = STATE.coas.find(x => x.id === id);
+      if (!c) return;
+      const i18n = JSON.parse(c.i18n_json || '{}');
+      document.getElementById('coa_id').value = c.id;
+      document.getElementById('coa_batch').value = c.batch_no;
+      document.getElementById('coa_slug').value = c.product_slug || '';
+      document.getElementById('coa_file').value = c.file_url || '';
+      document.getElementById('coa_zh_title').value = i18n.zh?.title || '';
+      document.getElementById('coa_en_title').value = i18n.en?.title || '';
+      document.getElementById('coa_zh_sum').value = i18n.zh?.summary || '';
+      document.getElementById('coa_en_sum').value = i18n.en?.summary || '';
+      const rows = i18n.zh?.rows || [];
+      [1, 2, 3].forEach((n, idx) => {
+        if (rows[idx]) [0, 1, 2, 3].forEach(j => document.getElementById(`r${n}_${j}`).value = rows[idx][j] || '');
+      });
+    }
+
+    function resetCOAForm() {
+      ['coa_id','coa_batch','coa_slug','coa_file','coa_zh_title','coa_en_title','coa_zh_sum','coa_en_sum'].forEach(i => document.getElementById(i).value = '');
+    }
+
     function renderCOAsList() {
       document.getElementById('coasList').innerHTML = STATE.coas.map(c => {
         const i18n = JSON.parse(c.i18n_json || '{}');
         return `
           <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 flex justify-between items-center gap-2">
-            <div>
-              <div class="font-bold text-slate-900">${esc(i18n.zh?.title || c.batch_no)}</div>
+            <div class="min-w-0">
+              <div class="font-bold text-slate-900 truncate">${esc(i18n.zh?.title || c.batch_no)}</div>
               <div class="font-mono text-slate-500">${esc(c.batch_no)}</div>
             </div>
-            <button onclick="delItem('/api/admin/coas/delete', ${c.id})" class="text-red-600 px-2 py-1">删除</button>
+            <div class="flex gap-1.5 shrink-0">
+              <button onclick="editCOA(${c.id})" class="px-2 py-1 rounded bg-white border">编辑</button>
+              <button onclick="delItem('/api/admin/coas/delete', ${c.id})" class="text-red-600 px-2 py-1">删</button>
+            </div>
           </div>
         `;
-      }).join('') || '<div class="text-slate-400">暂无COA，可点上方一键导入样本</div>';
+      }).join('') || '<div class="text-slate-400">暂无COA，可点上方一键导入或手工添加</div>';
     }
 
     async function seedDefaultHerbs() {
-      if (!confirm('将写入 6 个中/英/日/韩四语完整甘肃道地药材模板，确定吗？')) return;
+      if (!confirm('将写入/更新 6 个中英日韩四语甘肃道地药材，确定吗？')) return;
       const items = [
         { slug:'minxian-danggui', category:'root', latin_name:'Angelica sinensis', moq:'50kg', i18n:{ zh:{name:'岷县当归',badge:'地理标志·无硫',region:'甘肃定西·岷县',shortDesc:'油润肉厚、阿魏酸含量高，支持全归/归头/无硫圆片及超微粉。'}, en:{name:'Minxian Angelica Root (Dong Quai)',badge:'GI Origin·Sulfur-Free',region:'Minxian, Gansu',shortDesc:'Rich ferulic acid & volatile oil; whole roots, sulfur-free slices & mesh powder.'}, ja:{name:'甘粛・岷県トウキ（当帰）',badge:'無硫黄・道地生薬',region:'甘粛省定西市岷県',shortDesc:'肉厚で精油・フェルラ酸豊富。全根・スライス・粉末対応。'}, ko:{name:'간쑤 민현 당귀',badge:'무유황·도지약재',region:'간쑤성 딩시 민현',shortDesc:'페룰산과 정유 함량이 높으며 전근, 무유황 절편, 분말 공급.'} } },
         { slug:'longxi-huangqi', category:'slice', latin_name:'Astragalus membranaceus', moq:'50kg', i18n:{ zh:{name:'陇西黄芪',badge:'食药物质·GAP',region:'甘肃定西·陇西',shortDesc:'金井玉栏、菊花心明显，支持0.8-1.5cm无硫瓜子片与原条分级。'}, en:{name:'Longxi Astragalus Root',badge:'GAP Origin',region:'Longxi, Gansu',shortDesc:'Rich astragaloside IV; whole dried roots, oblique slices & tea-cut granules.'}, ja:{name:'甘粛・隴西オウギ（黄耆）',badge:'GAP産地・無硫黄',region:'甘粛省定西市隴西',shortDesc:'アストラガロシドIV豊富。原条・斜切りスライス・ティーカット対応。'}, ko:{name:'간쑤 롱시 황기',badge:'GAP산지·무유황',region:'간쑤성 딩시 롱시',shortDesc:'황기갑苷 풍부, 0.8-1.5cm 무유황 절편 및 원조 등급별 공급.'} } },
@@ -923,22 +1046,22 @@
       for (const item of items) {
         await api('/api/admin/products', 'POST', { ...item, image_url: '', is_published: true });
       }
-      alert('6 大四语药材导入完成！');
+      alert('6 大四语药材写入/更新完成！');
       loadDashboard();
     }
 
     async function seedDefaultCOAs() {
       const coas = [
         { batch_no:'BATCH-GS-DG2026', product_slug:'minxian-danggui', i18n:{
-          zh:{ title:'岷县无硫当归片·批检样本', summary:'二氧化硫未检出｜47项禁用农残未检出｜阿魏酸合格', rows:[['二氧化硫(SO₂)','ChP 2331','≤10 mg/kg','未检出'],['47项禁用农残','GC/LC-MS','不得检出','全部合格'],['阿魏酸含量','HPLC','符合2025药典','达标']] },
-          en:{ title:'Minxian Angelica·Batch COA', summary:'SO₂ ND | 47 Pesticides ND | Ferulic Acid Pass', rows:[['Sulfur Dioxide','ChP 2331','≤10 ppm','Not Detected'],['47 Banned Pesticides','GC/LC-MS','Negative','PASS'],['Ferulic Acid','HPLC','ChP 2025 Spec','PASS']] },
-          ja:{ title:'岷県トウキ無硫黄・COAサンプル', summary:'二酸化硫黄不検出｜農薬47項目合格', rows:[['二酸化硫黄(SO₂)','ChP 2331','≤10 ppm','不検出'],['禁止農薬47項目','GC/LC-MS','不検出','合格'],['フェルラ酸','HPLC','薬典基準','合格']] },
-          ko:{ title:'민현 무유황 당귀·COA 샘플', summary:'이산화황 불검출 | 금지농약 47종 불검출', rows:[['이산화황(SO₂)','ChP 2331','≤10 ppm','불검출'],['금지농약 47종','GC/LC-MS','불검출','적합'],['페룰산 함량','HPLC','약전 기준','적합']] }
+          zh:{ title:'岷县无硫当归片·批检样本', summary:'二氧化硫未检出｜47项禁用农残未检出', rows:[['二氧化硫(SO₂)','ChP 2331','≤10 mg/kg','未检出'],['47项禁用农残','GC/LC-MS','不得检出','全部合格'],['阿魏酸含量','HPLC','符合2025药典','达标']] },
+          en:{ title:'Minxian Angelica·Batch COA', summary:'SO₂ ND | 47 Pesticides ND | Ferulic Acid Pass', rows:[['Sulfur Dioxide','ChP 2331','≤10 ppm','Not Detected'],['47 Pesticides','GC/LC-MS','Negative','PASS'],['Ferulic Acid','HPLC','ChP 2025 Spec','PASS']] },
+          ja:{ title:'岷県トウキ・COAサンプル', summary:'二酸化硫黄不検出｜農薬47項目合格', rows:[['二酸化硫黄','ChP 2331','≤10 ppm','不検出'],['禁止農薬47項目','GC/LC-MS','不検出','合格'],['フェルラ酸','HPLC','薬典基準','合格']] },
+          ko:{ title:'민현 당귀·COA 샘플', summary:'이산화황 불검출 | 금지농약 47종 불검출', rows:[['이산화황','ChP 2331','≤10 ppm','불검출'],['금지농약 47종','GC/LC-MS','불검출','적합'],['페룰산 함량','HPLC','약전 기준','적합']] }
         }},
         { batch_no:'BATCH-GS-HQ2026', product_slug:'longxi-huangqi', i18n:{
           zh:{ title:'陇西无硫黄芪片·批检样本', summary:'黄芪甲苷达标｜重金属Pb/Cd/As/Hg合格', rows:[['二氧化硫(SO₂)','ChP 2331','≤10 mg/kg','未检出'],['重金属(铅镉砷汞)','ICP-MS','符合USP/药典','全部合格'],['黄芪甲苷','HPLC','符合2025药典','达标']] },
-          en:{ title:'Longxi Astragalus·Batch COA', summary:'Astragaloside IV Pass | Heavy Metals USP/EP Pass', rows:[['Sulfur Dioxide','ChP 2331','≤10 ppm','Not Detected'],['Heavy Metals','ICP-MS','USP <232>','ALL PASS'],['Astragaloside IV','HPLC','ChP 2025 Spec','PASS']] },
-          ja:{ title:'隴西オウギ・COAサンプル', summary:'アストラガロシドIV適合｜重金属基準内', rows:[['二酸化硫黄','ChP 2331','≤10 ppm','不検出'],['重金属(Pb/Cd/As/Hg)','ICP-MS','USP/EP適合','合格'],['指標成分','HPLC','基準適合','合格']] },
+          en:{ title:'Longxi Astragalus·Batch COA', summary:'Astragaloside IV Pass | Heavy Metals Pass', rows:[['Sulfur Dioxide','ChP 2331','≤10 ppm','Not Detected'],['Heavy Metals','ICP-MS','USP <232>','ALL PASS'],['Astragaloside IV','HPLC','ChP 2025 Spec','PASS']] },
+          ja:{ title:'隴西オウギ・COAサンプル', summary:'アストラガロシドIV適合｜重金属基準内', rows:[['二酸化硫黄','ChP 2331','≤10 ppm','不検出'],['重金属4種','ICP-MS','USP/EP適合','合格'],['指標成分','HPLC','基準適合','合格']] },
           ko:{ title:'롱시 황기·COA 샘플', summary:'황기갑苷 적합 | 중금속 USP 기준 적합', rows:[['이산화황','ChP 2331','≤10 ppm','불검출'],['중금속 4종','ICP-MS','USP 기준','적합'],['지표성분','HPLC','약전 기준','적합']] }
         }},
         { batch_no:'BATCH-GS-EX2026', product_slug:'hexi-gancao', i18n:{
@@ -948,9 +1071,7 @@
           ko:{ title:'수출용 비조사 원료·COA', summary:'비방사선(Non-Irradiated) | 미생물 적합', rows:[['방사선 조사','EN 13751','비조사','음성 적합'],['총호기성세균','USP 2021','≤10,000 CFU/g','<1,200'],['대장균/살모넬라','USP 2022','불검출','불검출']] }
         }}
       ];
-      for (const c of coas) {
-        await api('/api/admin/coas', 'POST', { ...c, file_url: '', is_published: true });
-      }
+      for (const c of coas) await api('/api/admin/coas', 'POST', { ...c, file_url: '', is_published: true });
       alert('3 份四语 COA 样本导入完成！');
       loadDashboard();
     }
@@ -959,7 +1080,6 @@
     function loadSettingsUI() {
       const map = {};
       (STATE.settings || []).forEach(s => { map[s.key] = JSON.parse(s.value || '{}'); });
-
       if (map.llm_strategy) {
         document.getElementById('llm_mode').value = map.llm_strategy.mode || 'sequential';
         document.getElementById('use_cf_ai').checked = map.llm_strategy.use_cf_ai !== false;
@@ -968,9 +1088,7 @@
         document.getElementById('ts_site_key').value = map.turnstile_config.site_key || '';
         document.getElementById('ts_secret_key').value = map.turnstile_config.secret_key || '';
       }
-      if (map.announcement) {
-        ['zh','en','ja','ko'].forEach(l => document.getElementById('ann_' + l).value = map.announcement[l] || '');
-      }
+      if (map.announcement) ['zh','en','ja','ko'].forEach(l => document.getElementById('ann_' + l).value = map.announcement[l] || '');
       if (map.site_contact) {
         document.getElementById('sc_phone').value = map.site_contact.phone || '';
         document.getElementById('sc_wechat').value = map.site_contact.wechat || '';
@@ -984,7 +1102,7 @@
         key: 'turnstile_config',
         value: { site_key: document.getElementById('ts_site_key').value.trim(), secret_key: document.getElementById('ts_secret_key').value.trim() }
       });
-      alert('Turnstile 防刷配置已保存！');
+      alert('Turnstile 配置已保存！');
     }
 
     async function saveAnnouncement() {
@@ -999,20 +1117,17 @@
       await api('/api/admin/settings', 'POST', {
         key: 'site_contact',
         value: {
-          phone: document.getElementById('sc_phone').value.trim(),
-          wechat: document.getElementById('sc_wechat').value.trim(),
-          whatsapp: document.getElementById('sc_whatsapp').value.trim(),
-          email: document.getElementById('sc_email').value.trim()
+          phone: document.getElementById('sc_phone').value.trim(), wechat: document.getElementById('sc_wechat').value.trim(),
+          whatsapp: document.getElementById('sc_whatsapp').value.trim(), email: document.getElementById('sc_email').value.trim()
         }
       });
       alert('联系方式已保存！');
     }
 
     async function changeAdminPassword() {
-      const p = document.getElementById('new_admin_pass').value;
-      const res = await api('/api/admin/change-password', 'POST', { new_password: p });
+      const res = await api('/api/admin/change-password', 'POST', { new_password: document.getElementById('new_admin_pass').value });
       if (!res.ok) return alert(res.error);
-      alert('✅ 新密码已永久存入 D1 数据库！请重新用新密码登录');
+      alert('✅ 新密码已存入 D1 数据库！请重新用新密码登录');
       logout();
     }
 
@@ -1029,9 +1144,7 @@
       loadDashboard();
     }
 
-    function esc(s) {
-      return String(s ?? '').replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
-    }
+    function esc(s) { return String(s ?? '').replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m])); }
 
     if (getToken()) showApp();
   </script>
