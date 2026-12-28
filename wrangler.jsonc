@@ -1,0 +1,53 @@
+{
+  // =========================================================================
+  // 58zy.vip Cloudflare Workers 全栈配置文件
+  // =========================================================================
+
+  // 1. 项目名称（在 Cloudflare 控制台显示的名字，保持小写英文）
+  "name": "zy58-site",
+
+  // 2. 后端主程序入口路径（我们第2批会创建这个文件）
+  "main": "src/worker.js",
+
+  // 3. Cloudflare 引擎兼容日期
+  "compatibility_date": "2026-12-01",
+
+  // 4. 【防丢变量核心配置】开启后，每次通过 GitHub 重新部署，
+  // 绝不会把你在 Cloudflare 网页后台填好的环境变量覆盖删除！
+  "keep_vars": true,
+
+  // 5. 开启免费运行日志（方便以后在 Cloudflare 网页查看访问记录）
+  "observability": {
+    "enabled": true
+  },
+
+  // 6. 静态网页资源目录配置（存放第3批后台 admin.html 和第4批前台 index.html）
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    // 未找到对应静态文件时（如 /herbs/minxian-danggui 或 /api/*），交给 worker.js 智能处理
+    "not_found_handling": "none",
+    // 自动去掉网址末尾斜杠（访问 /admin 或 /admin.html 都能打开后台）
+    "html_handling": "drop-trailing-slash"
+  },
+
+  // 7. 【直接开启】绑定 Cloudflare 自带免费 Workers AI（每天免费 10,000 Neurons）
+  // 无需任何第三方 Key，自动作为外部大模型全挂掉时的兜底引擎
+  "ai": {
+    "binding": "AI"
+  },
+
+  // 8. 绑定 Cloudflare D1 免费数据库
+  // 【注意】创建完 D1 数据库后，把下面 "请替换成你的D1数据库UUID" 换成真实的 Database ID
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "zy58_vip_db",
+      "database_id": "7cfd4af6-c71e-4ed7-88b3-1a42e52637eb"
+    }
+  ]
+
+  // 【说明】为什么这里不写 "routes" 域名配置？
+  // 因为在 Cloudflare 网页后台直接点「域和路由 -> 添加自定义域(58zy.vip)」最稳妥：
+  // 既会自动生成 HTTPS 证书和 DNS 解析，以后重新部署代码时也不会把域名配置顶掉！
+}
