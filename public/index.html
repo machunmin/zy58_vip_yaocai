@@ -1,0 +1,990 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>陇药源头｜甘肃道地药材产地直供（58zy.vip）</title>
+  <meta name="description" content="甘肃定西道地药材产地直供：岷县当归、陇西黄芪、渭源党参、礼县大黄、河西甘草、民乐板蓝根。无硫加工，符合2025版《中国药典》及欧美日韩出口标准。" />
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- JSON-LD 结构化数据（利于 Google / 百度 / AI 搜索抓取） -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WholesaleStore",
+    "name": "Gansu Origin Herbs Supply Chain (58zy.vip)",
+    "url": "https://58zy.vip",
+    "description": "Direct origin wholesale & export of sulfur-free Minxian Angelica, Longxi Astragalus, Weiyuan Codonopsis from Gansu, China.",
+    "areaServed": ["CN", "US", "EU", "JP", "KR", "Global"]
+  }
+  </script>
+</head>
+<body class="bg-stone-50 text-stone-800 antialiased overflow-x-hidden pb-20 md:pb-0 selection:bg-emerald-800 selection:text-white">
+
+  <!-- 顶部公告栏（优先读取后台设置的4语公告） -->
+  <div id="topBanner" class="bg-emerald-950 text-emerald-100 text-[11px] sm:text-xs py-2 px-3 text-center leading-snug">
+    甘肃定西产地直发（岷县 · 陇西 · 渭源）｜ 无硫加工 ｜ 符合 2025 版《中国药典》及出口 COA 标准
+  </div>
+
+  <!-- 顶部导航（自动适配手机汉堡菜单 + 平板/电脑横排导航） -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-stone-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-2">
+      <a href="/" class="font-bold text-base sm:text-lg tracking-tight text-stone-900 flex items-center gap-2 shrink-0">
+        <span class="w-8 h-8 rounded-lg bg-emerald-800 text-amber-200 flex items-center justify-center font-serif font-bold">陇</span>
+        <span data-i18n="brandName">陇药源头</span>
+      </a>
+
+      <!-- 电脑端导航 -->
+      <nav class="hidden lg:flex items-center gap-7 text-sm font-medium text-stone-600">
+        <a href="#herbs" class="hover:text-emerald-800 transition" data-i18n="navHerbs">核心品种</a>
+        <a href="#qc" class="hover:text-emerald-800 transition" data-i18n="navQC">质检与COA</a>
+        <a href="#processing" class="hover:text-emerald-800 transition" data-i18n="navScenes">合作场景</a>
+        <a href="#faq" class="hover:text-emerald-800 transition" data-i18n="navFAQ">采购问答</a>
+      </nav>
+
+      <!-- 右侧语言切换 + 询价按钮 + 手机菜单按钮 -->
+      <div class="flex items-center gap-2">
+        <select id="langSelect" onchange="onUserSelectLang(this.value)" aria-label="Language" class="px-2.5 py-2 rounded-lg border border-stone-300 bg-white text-xs font-semibold text-stone-700 outline-none focus:border-emerald-700">
+          <option value="auto">🌐 Auto</option>
+          <option value="zh">🇨🇳 中文</option>
+          <option value="en">🇺🇸 EN</option>
+          <option value="ja">🇯🇵 日本語</option>
+          <option value="ko">🇰🇷 한국어</option>
+        </select>
+
+        <a href="#rfq" class="hidden sm:flex px-3.5 py-2 rounded-lg bg-emerald-800 hover:bg-emerald-900 text-white text-xs sm:text-sm font-semibold transition items-center gap-1.5 shadow-sm">
+          <span data-i18n="navCTA">获取报价</span>
+          <span id="navHerbCount" class="hidden px-1.5 py-0.5 text-xs rounded-full bg-amber-300 text-emerald-950 font-bold">0</span>
+        </a>
+
+        <button onclick="toggleMobileMenu()" class="lg:hidden p-2 rounded-lg border border-stone-200 text-stone-700" aria-label="Menu">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- 手机/平板折叠菜单 -->
+    <div id="mobileNav" class="hidden lg:hidden bg-white border-t border-stone-100 px-4 py-3 space-y-2 text-sm font-medium">
+      <a href="#herbs" onclick="toggleMobileMenu()" class="block py-2 text-stone-700" data-i18n="navHerbs">核心品种</a>
+      <a href="#qc" onclick="toggleMobileMenu()" class="block py-2 text-stone-700" data-i18n="navQC">质检与COA</a>
+      <a href="#processing" onclick="toggleMobileMenu()" class="block py-2 text-stone-700" data-i18n="navScenes">合作场景</a>
+      <a href="#faq" onclick="toggleMobileMenu()" class="block py-2 text-stone-700" data-i18n="navFAQ">采购问答</a>
+      <a href="#rfq" onclick="toggleMobileMenu()" class="block py-2 text-emerald-800 font-bold" data-i18n="navCTA">立即获取报价 →</a>
+    </div>
+  </header>
+
+  <!-- Hero 静态首屏（三端自适应） -->
+  <section class="bg-white border-b border-stone-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-12 sm:py-16 lg:py-24 grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+      <div class="lg:col-span-7">
+        <div class="inline-flex flex-wrap items-center gap-2 px-3 py-1 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 text-xs font-semibold mb-5" data-i18n="heroBadge">
+          GAP 合作基地 · 0 硫磺熏蒸 · 批批可查第三方检测报告
+        </div>
+        <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-stone-900 leading-[1.2]" data-i18n="heroTitle">
+          扎根甘肃核心产区，<br />直供<span class="text-emerald-800">真道地 · 无硫 · 可溯源</span>大宗药材
+        </h1>
+        <p class="mt-4 sm:mt-5 text-sm sm:text-lg text-stone-600 leading-relaxed max-w-2xl" data-i18n="heroDesc">
+          跳过多层流通市场。面向中药饮片厂、滋补电商、茶饮品牌及海外植物提取/汉方买家，直供岷县当归、陇西黄芪、渭源党参、礼县大黄等源头大货、无硫切片及超微粉定制。
+        </p>
+
+        <div class="mt-7 flex flex-col sm:flex-row gap-3 sm:gap-4">
+          <a href="#herbs" class="text-center px-6 py-3.5 rounded-xl bg-emerald-800 hover:bg-emerald-900 text-white font-semibold shadow-md shadow-emerald-900/15 transition" data-i18n="heroBtn1">
+            查看品种与规格详情
+          </a>
+          <button onclick="openAIChat()" class="px-6 py-3.5 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-800 font-semibold transition" data-i18n="heroBtn2">
+            💬 咨询 AI 专业导购
+          </button>
+        </div>
+
+        <div class="mt-10 pt-7 border-t border-stone-100 grid grid-cols-2 sm:grid-cols-4 gap-5">
+          <div>
+            <div class="text-xl sm:text-2xl font-extrabold text-stone-900">12,000+</div>
+            <div class="text-xs text-stone-500 mt-1" data-i18n="stat1">亩高寒道地基地</div>
+          </div>
+          <div>
+            <div class="text-xl sm:text-2xl font-extrabold text-stone-900" data-i18n="stat2Val">未检出</div>
+            <div class="text-xs text-stone-500 mt-1" data-i18n="stat2">二氧化硫（无硫）</div>
+          </div>
+          <div>
+            <div class="text-xl sm:text-2xl font-extrabold text-stone-900">8,000T</div>
+            <div class="text-xs text-stone-500 mt-1" data-i18n="stat3">定西冷库常年现货</div>
+          </div>
+          <div>
+            <div class="text-xl sm:text-2xl font-extrabold text-stone-900">50kg+</div>
+            <div class="text-xs text-stone-500 mt-1" data-i18n="stat4">寄样试单至整柜</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="lg:col-span-5">
+        <div class="rounded-2xl bg-stone-900 text-stone-100 p-5 sm:p-7 border border-stone-800 shadow-xl">
+          <div class="aspect-[4/3] rounded-xl bg-stone-800 border border-stone-700 flex flex-col items-center justify-center text-center p-5 mb-4">
+            <svg class="w-10 h-10 text-amber-400 mb-2.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z"/></svg>
+            <div class="font-semibold text-sm" data-i18n="heroVisualTitle">甘肃定西 · 高寒道地药材产地直供</div>
+            <div class="text-xs text-stone-400 mt-1" data-i18n="heroVisualSub">海拔 2,300m–2,800m ｜ 无硫自然风干 &amp; 低温热风工艺</div>
+          </div>
+          <div class="grid grid-cols-2 gap-3 text-xs">
+            <div class="p-3 rounded-lg bg-stone-800/80 border border-stone-700">
+              <div class="text-stone-400" data-i18n="cardMeta1Label">合规执行标准</div>
+              <div class="font-bold text-white mt-0.5" data-i18n="cardMeta1Val">2025 版药典 / USP / EP</div>
+            </div>
+            <div class="p-3 rounded-lg bg-stone-800/80 border border-stone-700">
+              <div class="text-stone-400" data-i18n="cardMeta2Label">出口配套单证</div>
+              <div class="font-bold text-white mt-0.5" data-i18n="cardMeta2Val">COA / 植检证 / 原产地证</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 核心药材目录 -->
+  <section id="herbs" class="py-14 sm:py-20 max-w-7xl mx-auto px-4 sm:px-6">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-5 mb-8 sm:mb-10">
+      <div>
+        <span class="text-xs font-bold uppercase tracking-wider text-emerald-800" data-i18n="catSub">道地品种目录</span>
+        <h2 class="text-2xl sm:text-3xl font-bold text-stone-900 mt-1" data-i18n="catTitle">甘肃核心道地药材与出口原料</h2>
+        <p class="text-stone-600 mt-2 text-xs sm:text-sm" data-i18n="catDesc">点击“详情与溯源”可查看规格分级，点击“加入询价单”可批量获取今日实价。</p>
+      </div>
+      <div class="flex flex-wrap gap-2">
+        <button onclick="setFilter('all', this)" class="herb-filter px-3.5 py-2 rounded-lg text-xs font-semibold bg-emerald-800 text-white" data-i18n="fAll">全部</button>
+        <button onclick="setFilter('root', this)" class="herb-filter px-3.5 py-2 rounded-lg text-xs font-semibold bg-white border border-stone-200 text-stone-700" data-i18n="fRoot">原药材</button>
+        <button onclick="setFilter('slice', this)" class="herb-filter px-3.5 py-2 rounded-lg text-xs font-semibold bg-white border border-stone-200 text-stone-700" data-i18n="fSlice">无硫切片</button>
+        <button onclick="setFilter('export', this)" class="herb-filter px-3.5 py-2 rounded-lg text-xs font-semibold bg-white border border-stone-200 text-stone-700" data-i18n="fExport">丁粉/出口</button>
+      </div>
+    </div>
+
+    <div id="herbGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6"></div>
+  </section>
+
+  <!-- 质控壁垒 + COA 报告 -->
+  <section id="qc" class="py-14 sm:py-20 bg-emerald-950 text-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6">
+      <div class="max-w-2xl mb-10">
+        <span class="text-xs font-bold uppercase tracking-wider text-amber-300" data-i18n="qcSub">第三方批检背书</span>
+        <h2 class="text-2xl sm:text-3xl font-bold mt-2" data-i18n="qcTitle">无硫 · 低农残 · 检验报告预览 (COA)</h2>
+        <p class="text-emerald-100/80 text-xs sm:text-sm mt-2" data-i18n="qcDesc">点击下方批次卡片查看详细检测指标（支持寄样盲测，大货按封样验收）。</p>
+      </div>
+      <div id="coaCardGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 mb-10"></div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 text-sm pt-6 border-t border-emerald-900">
+        <div class="p-5 rounded-2xl bg-emerald-900/50 border border-emerald-800/80">
+          <div class="text-amber-300 font-bold mb-1" data-i18n="qcP1Title">01. 全程无硫加工</div>
+          <p class="text-emerald-100/80 text-xs leading-relaxed" data-i18n="qcP1Desc">高寒风干与低温控湿烘干，二氧化硫残留远低于药典及食品标准。</p>
+        </div>
+        <div class="p-5 rounded-2xl bg-emerald-900/50 border border-emerald-800/80">
+          <div class="text-amber-300 font-bold mb-1" data-i18n="qcP2Title">02. 对标 2025 版药典</div>
+          <p class="text-emerald-100/80 text-xs leading-relaxed" data-i18n="qcP2Desc">严控 47 项禁用农药残留及铅镉砷汞重金属，过药企及电商抽检。</p>
+        </div>
+        <div class="p-5 rounded-2xl bg-emerald-900/50 border border-emerald-800/80">
+          <div class="text-amber-300 font-bold mb-1" data-i18n="qcP3Title">03. 净选干度不压秤</div>
+          <p class="text-emerald-100/80 text-xs leading-relaxed" data-i18n="qcP3Desc">色选去杂去芦头，水分严控在安全标准内，大货与封样一致。</p>
+        </div>
+        <div class="p-5 rounded-2xl bg-emerald-900/50 border border-emerald-800/80">
+          <div class="text-amber-300 font-bold mb-1" data-i18n="qcP4Title">04. 无辐照出口灭菌</div>
+          <p class="text-emerald-100/80 text-xs leading-relaxed" data-i18n="qcP4Desc">支持纯物理蒸汽瞬时灭菌（Non-Irradiated），满足欧美日韩通关要求。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 合作场景 -->
+  <section id="processing" class="py-14 sm:py-20 bg-white border-b border-stone-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6">
+      <div class="max-w-2xl mb-10">
+        <span class="text-xs font-bold uppercase tracking-wider text-emerald-800" data-i18n="scSub">按采购场景精准交付</span>
+        <h2 class="text-2xl sm:text-3xl font-bold text-stone-900 mt-1" data-i18n="scTitle">药企 · 滋补品牌 · 出口贸易商</h2>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <div class="p-6 rounded-2xl bg-stone-50 border border-stone-200">
+          <div class="text-emerald-800 font-bold text-base sm:text-lg mb-2" data-i18n="sc1Title">饮片厂 / 制药企业</div>
+          <p class="text-xs sm:text-sm text-stone-600 leading-relaxed mb-4" data-i18n="sc1Desc">大宗统货、净选毛药与精分级货常年锁价保供，严格管控水分、灰分与指标成分。</p>
+          <div class="text-xs text-stone-500 pt-3 border-t border-stone-200" data-i18n="sc1Foot">配套：产地初加工证明 + 批检报告 + 专票</div>
+        </div>
+        <div class="p-6 rounded-2xl bg-stone-50 border border-stone-200">
+          <div class="text-emerald-800 font-bold text-base sm:text-lg mb-2" data-i18n="sc2Title">滋补电商 / 茶饮连锁</div>
+          <p class="text-xs sm:text-sm text-stone-600 leading-relaxed mb-4" data-i18n="sc2Desc">高颜值选装大货、汤料配伍、袋泡茶原料及罐装礼盒代工，48h 闪电寄样。</p>
+          <div class="text-xs text-stone-500 pt-3 border-t border-stone-200" data-i18n="sc2Foot">配套：SC 食品级资质 + 色选净货 + OEM贴牌</div>
+        </div>
+        <div class="p-6 rounded-2xl bg-stone-50 border border-stone-200">
+          <div class="text-emerald-800 font-bold text-base sm:text-lg mb-2" data-i18n="sc3Title">海外出口 / 植提与汉方</div>
+          <p class="text-xs sm:text-sm text-stone-600 leading-relaxed mb-4" data-i18n="sc3Desc">按目数切段/碎丁/超微粉，对标 USP/EP 标准，配套植检证、CO 及 SGS 检测。</p>
+          <div class="text-xs text-stone-500 pt-3 border-t border-stone-200" data-i18n="sc3Foot">配套：英文 COA + Non-Irradiated + FOB/DDP</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" class="py-14 bg-stone-50 border-b border-stone-200">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6">
+      <h2 class="text-2xl font-bold text-stone-900 text-center mb-8" data-i18n="faqTitle">采购与出口常见问题</h2>
+      <div class="space-y-3 text-sm">
+        <details class="p-5 rounded-2xl bg-white border border-stone-200" open>
+          <summary class="font-bold text-stone-900 cursor-pointer" data-i18n="q1">可以先寄样送检，合格后再下大货吗？</summary>
+          <p class="mt-2 text-stone-600 text-xs sm:text-sm leading-relaxed" data-i18n="a1">可以。常规规格均有定西冷库现货，支持寄送 500g–1kg 样品并附带批检报告，下单后样品费抵扣货款。</p>
+        </details>
+        <details class="p-5 rounded-2xl bg-white border border-stone-200">
+          <summary class="font-bold text-stone-900 cursor-pointer" data-i18n="q2">如何确保发的是真甘肃道地货？</summary>
+          <p class="mt-2 text-stone-600 text-xs sm:text-sm leading-relaxed" data-i18n="a2">支持产地溯源与冷库现场视频连线验货，也欢迎亲赴岷县/陇西装车；合同明确约定产地与检测退赔条款。</p>
+        </details>
+        <details class="p-5 rounded-2xl bg-white border border-stone-200">
+          <summary class="font-bold text-stone-900 cursor-pointer" data-i18n="q3">出口海外支持哪些贸易条款和单证？</summary>
+          <p class="mt-2 text-stone-600 text-xs sm:text-sm leading-relaxed" data-i18n="a3">支持 EXW、FOB、CIF 及空海运 DDP。提供英文 COA、植物检疫证书、原产地证及非辐照声明。</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- 询价表单（接入后端 D1 + 双端消息通知 + 2小时Turnstile预留） -->
+  <section id="rfq" class="py-14 sm:py-20 max-w-4xl mx-auto px-4 sm:px-6">
+    <div class="bg-white rounded-3xl border border-stone-200 p-6 sm:p-10 shadow-sm">
+      <div class="text-center max-w-xl mx-auto mb-7">
+        <span class="text-xs font-bold uppercase tracking-wider text-emerald-800" data-i18n="rfqSub">产地直供 · 2小时响应</span>
+        <h2 class="text-2xl sm:text-3xl font-bold text-stone-900 mt-1" data-i18n="rfqTitle">获取今日实时报价单 / 申请寄样</h2>
+        <p class="mt-2 text-stone-600 text-xs sm:text-sm" data-i18n="rfqDesc">填写邮箱即可自动收到对应语种的回执确认，产区负责人将在 2 小时内联系您。</p>
+      </div>
+
+      <div id="herbCartBox" class="mb-6 p-4 rounded-2xl bg-emerald-50 border border-emerald-200 hidden">
+        <div class="flex items-center justify-between mb-2">
+          <span class="text-xs font-bold text-emerald-900" data-i18n="cartTitle">已选入询价单的品种：</span>
+          <button type="button" onclick="clearHerbCart()" class="text-xs text-emerald-800 hover:underline" data-i18n="cartClear">清空</button>
+        </div>
+        <ul id="herbCartList" class="text-xs text-emerald-900 space-y-1"></ul>
+      </div>
+
+      <form id="herbForm" onsubmit="submitHerbRFQ(event)" class="space-y-4">
+        <div class="grid sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-semibold text-stone-700 mb-1" data-i18n="fRoleLabel">您的采购身份 *</label>
+            <select required id="buyerRole" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 bg-white text-base sm:text-sm outline-none focus:ring-2 focus:ring-emerald-800"></select>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-stone-700 mb-1" data-i18n="fNameLabel">您的称呼 / 公司 *</label>
+            <input type="text" required id="contactName" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-base sm:text-sm outline-none focus:ring-2 focus:ring-emerald-800" />
+          </div>
+        </div>
+
+        <div class="grid sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-semibold text-stone-700 mb-1" data-i18n="fPhoneLabel">手机 / 微信 / WhatsApp *</label>
+            <input type="text" required id="contactPhone" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-base sm:text-sm outline-none focus:ring-2 focus:ring-emerald-800" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-stone-700 mb-1" data-i18n="fEmailLabel">邮箱（填了可自动收报价回执）</label>
+            <input type="email" id="contactEmail" placeholder="name@company.com" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-base sm:text-sm outline-none focus:ring-2 focus:ring-emerald-800" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-stone-700 mb-1" data-i18n="fFormLabel">需求加工形态</label>
+          <select id="processForm" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 bg-white text-base sm:text-sm outline-none focus:ring-2 focus:ring-emerald-800"></select>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-stone-700 mb-1" data-i18n="fNoteLabel">具体规格与预计用量（选填）</label>
+          <textarea id="herbNotes" rows="3" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-base sm:text-sm outline-none focus:ring-2 focus:ring-emerald-800"></textarea>
+        </div>
+
+        <!-- Turnstile 2小时免检验证码挂载区（仅当后台填了密钥且当前无2小时通行证时显示） -->
+        <div id="rfqTurnstileWrap" class="hidden">
+          <div class="text-[11px] text-stone-500 mb-1.5" data-i18n="tsHint">安全校验（通过后 2 小时内免重复验证）：</div>
+          <div id="rfqTurnstileBox"></div>
+        </div>
+
+        <!-- 反垃圾蜜罐 -->
+        <input type="text" id="hpTrap" class="hidden" tabindex="-1" autocomplete="off" />
+
+        <button type="submit" id="rfqSubmitBtn" class="w-full py-3.5 rounded-xl bg-emerald-800 hover:bg-emerald-900 text-white font-bold shadow-md shadow-emerald-900/15 transition" data-i18n="fSubmit">
+          提交询价，获取今日实时报价与 COA
+        </button>
+      </form>
+
+      <div id="herbSuccess" class="hidden mt-5 p-4 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-950 text-sm"></div>
+      <div id="herbError" class="hidden mt-5 p-4 rounded-2xl bg-red-50 border border-red-200 text-red-700 text-sm"></div>
+    </div>
+  </section>
+
+  <!-- 页脚（动态显示后台设置的联系方式） -->
+  <footer class="border-t border-stone-200 bg-white py-10 text-center text-xs text-stone-500 space-y-2">
+    <div id="footerContactLine" class="max-w-7xl mx-auto px-4 text-stone-700 font-medium"></div>
+    <div class="max-w-7xl mx-auto px-4" data-i18n="footerText">
+      58zy.vip 甘肃道地药材供应链｜岷县 · 陇西 · 渭源直供
+    </div>
+  </footer>
+
+  <!-- 手机端底部拇指固定快捷条（平板/电脑自动隐藏，改用右下角悬浮按钮） -->
+  <div class="fixed bottom-0 inset-x-0 z-40 md:hidden bg-white/95 backdrop-blur border-t border-stone-200 px-3 py-2.5 grid grid-cols-2 gap-2.5 shadow-lg">
+    <button onclick="openAIChat()" class="py-2.5 rounded-xl bg-stone-100 text-stone-900 text-xs font-bold flex items-center justify-center gap-1.5" data-i18n="mobBtnAI">
+      💬 AI 导购客服
+    </button>
+    <a href="#rfq" class="py-2.5 rounded-xl bg-emerald-800 text-white text-xs font-bold flex items-center justify-center gap-1.5" data-i18n="mobBtnRFQ">
+      📩 立即获取报价
+    </a>
+  </div>
+
+  <!-- 电脑/平板端右下角 AI 智能导购悬浮球 -->
+  <button onclick="openAIChat()" class="hidden md:flex fixed bottom-6 right-6 z-40 px-5 py-3.5 rounded-full bg-emerald-800 hover:bg-emerald-900 text-white text-sm font-bold shadow-xl items-center gap-2 transition" data-i18n="floatAI">
+    💬 AI 药材导购
+  </button>
+
+  <!-- ==================== AI 智能导购聊天抽屉 ==================== -->
+  <div id="aiChatModal" class="hidden fixed inset-0 z-50 bg-stone-900/60 backdrop-blur-sm flex items-end sm:items-center justify-center sm:p-4">
+    <div class="bg-white w-full sm:max-w-lg sm:rounded-3xl rounded-t-3xl shadow-2xl border border-stone-200 overflow-hidden flex flex-col max-h-[88vh]">
+      <div class="bg-emerald-900 text-white px-5 py-4 flex items-center justify-between">
+        <div>
+          <div class="font-bold text-sm" data-i18n="aiTitle">58zy.vip AI 药材采购顾问</div>
+          <div class="text-[11px] text-emerald-200" data-i18n="aiSub">7×24解答规格、MOQ、无硫工艺与出口单证</div>
+        </div>
+        <button onclick="closeModal('aiChatModal')" class="w-8 h-8 rounded-full bg-emerald-800 text-white font-bold">✕</button>
+      </div>
+
+      <!-- 快捷提问按钮 -->
+      <div id="aiQuickChips" class="px-4 py-2.5 bg-stone-50 border-b border-stone-200 flex gap-2 overflow-x-auto text-xs shrink-0"></div>
+
+      <!-- 对话内容区 -->
+      <div id="aiMessages" class="p-4 space-y-3 overflow-y-auto flex-1 text-sm bg-stone-50/40 min-h-[240px]"></div>
+
+      <!-- AI 窗内 Turnstile 验证区（仅需2小时验证一次） -->
+      <div id="aiTurnstileWrap" class="hidden px-4 py-2 bg-amber-50 border-t border-amber-200">
+        <div class="text-[11px] text-amber-900 mb-1" data-i18n="tsHint">安全校验（通过后 2 小时内免重复验证）：</div>
+        <div id="aiTurnstileBox"></div>
+      </div>
+
+      <form onsubmit="sendAIChat(event)" class="p-3 border-t border-stone-200 bg-white flex gap-2">
+        <input type="text" id="aiInput" required class="flex-1 px-3.5 py-2.5 rounded-xl border border-stone-300 text-base sm:text-sm outline-none focus:border-emerald-800" />
+        <button type="submit" id="aiSendBtn" class="px-4 py-2.5 rounded-xl bg-emerald-800 text-white text-xs sm:text-sm font-bold shrink-0" data-i18n="aiSend">发送</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== 品种独立详情弹窗 ==================== -->
+  <div id="detailModal" class="hidden fixed inset-0 z-50 bg-stone-900/70 backdrop-blur-sm overflow-y-auto p-3 sm:p-6 flex items-start justify-center">
+    <div class="bg-white rounded-3xl max-w-3xl w-full shadow-2xl border border-stone-200 overflow-hidden my-auto">
+      <div class="bg-stone-100 border-b border-stone-200 px-5 py-3 flex items-center justify-between gap-3">
+        <span id="detailUrlSlug" class="text-xs font-mono text-stone-600 truncate">https://58zy.vip/herbs/...</span>
+        <button onclick="closeModal('detailModal')" class="w-8 h-8 rounded-full bg-white border border-stone-300 font-bold shrink-0">✕</button>
+      </div>
+      <div class="p-5 sm:p-8" id="detailBody"></div>
+    </div>
+  </div>
+
+  <!-- ==================== COA 检验报告弹窗 ==================== -->
+  <div id="coaModal" class="hidden fixed inset-0 z-50 bg-stone-900/75 backdrop-blur-sm overflow-y-auto p-3 sm:p-6 flex items-center justify-center">
+    <div class="bg-white rounded-2xl max-w-2xl w-full shadow-2xl border border-stone-200 overflow-hidden my-auto">
+      <div class="bg-stone-900 text-white px-5 py-4 flex items-center justify-between">
+        <h3 id="coaModalTitle" class="font-bold text-sm sm:text-base"></h3>
+        <button onclick="closeModal('coaModal')" class="w-8 h-8 rounded-full bg-stone-800 text-white font-bold shrink-0">✕</button>
+      </div>
+      <div class="p-5 sm:p-7" id="coaModalBody"></div>
+    </div>
+  </div>
+
+  <script>
+    // ==================== 1. 全局状态与兜底初始数据 ====================
+    let LANG = 'zh';
+    let FILTER = 'all';
+    const CART = new Set();
+    let TURNSTILE_SITE_KEY = '';
+    let VISITOR_PASS_VALID = false;
+    let TS_TOKEN_RFQ = '';
+    let TS_TOKEN_AI = '';
+    let TS_LOADED = false;
+    const PASS_KEY = 'zy58_visitor_pass';
+    const USER_LANG_KEY = 'zy58_user_lang';
+
+    // 内置兜底药材数据（数据库未初始化前也能立即展示）
+    let PRODUCTS = [
+      { slug:'minxian-danggui', category:'root', latin_name:'Angelica sinensis', moq:'50kg', image_url:'', i18n:{ zh:{name:'岷县当归',badge:'地理标志·无硫',region:'甘肃定西·岷县',shortDesc:'油润肉厚、阿魏酸含量高，支持全归/归头/无硫圆片及粉剂。'}, en:{name:'Minxian Angelica Root (Dong Quai)',badge:'GI Origin·Sulfur-Free',region:'Minxian, Gansu',shortDesc:'Rich ferulic acid & volatile oil; whole roots, sulfur-free slices & mesh powder.'}, ja:{name:'甘粛・岷県トウキ（当帰）',badge:'無硫黄・道地生薬',region:'甘粛省岷県',shortDesc:'肉厚でフェルラ酸豊富。全根・スライス・粉末対応。'}, ko:{name:'간쑤 민현 당귀',badge:'무유황·도지약재',region:'간쑤성 민현',shortDesc:'페룰산과 정유 함량이 높으며 전근, 절편, 분말 공급.'} } },
+      { slug:'longxi-huangqi', category:'slice', latin_name:'Astragalus membranaceus', moq:'50kg', image_url:'', i18n:{ zh:{name:'陇西黄芪',badge:'食药物质·GAP',region:'甘肃定西·陇西',shortDesc:'金井玉栏、菊花心明显，支持0.8-1.5cm无硫瓜子片与原条分级。'}, en:{name:'Longxi Astragalus Root',badge:'GAP Origin',region:'Longxi, Gansu',shortDesc:'Rich astragaloside IV; whole dried roots, oblique slices & tea-cut granules.'}, ja:{name:'甘粛・隴西オウギ（黄耆）',badge:'GAP産地・無硫黄',region:'甘粛省隴西',shortDesc:'アストラガロシドIV豊富。原条・斜切りスライス対応。'}, ko:{name:'간쑤 롱시 황기',badge:'GAP산지·무유황',region:'간쑤성 롱시',shortDesc:'황기갑苷 풍부, 무유황 절편 및 원조 등급별 공급.'} } },
+      { slug:'weiyuan-dangshen', category:'root', latin_name:'Codonopsis pilosula', moq:'50kg', image_url:'', i18n:{ zh:{name:'渭源党参/纹党',badge:'白条党参',region:'甘肃渭源/文县',shortDesc:'狮子盘头、味甜无渣，适配饮片切制、滋补汤料及礼盒代工。'}, en:{name:'Weiyuan Codonopsis Root',badge:'White Codonopsis',region:'Weiyuan, Gansu',shortDesc:'Sweet earthy flavor; trimmed whole strips, segments & ultrafine powder.'}, ja:{name:'甘粛・渭源トウジン（党参）',badge:'無硫黄',region:'甘粛省渭源県',shortDesc:'甘味があり繊維質が少なく薬膳原料に最適。'}, ko:{name:'간쑤 위원 당삼',badge:'무유황',region:'간쑤성 위원현',shortDesc:'단맛이 강하고 육질이 단단해 한약재 원료로 적합.'} } },
+      { slug:'lixian-dahuang', category:'export', latin_name:'Rheum palmatum', moq:'100kg', image_url:'', i18n:{ zh:{name:'礼县大黄',badge:'铨水大黄',region:'甘肃陇南·礼县',shortDesc:'锦纹清晰、总蒽醌含量高，供应马蹄/蛋吉大黄块及提取专用粉。'}, en:{name:'Lixian Rhubarb Root',badge:'High Anthraquinones',region:'Lixian, Gansu',shortDesc:'Distinct marbling & high emodin content for pharma extraction.'}, ja:{name:'甘粛・礼県ダイオウ（大黄）',badge:'道地銓水大黄',region:'甘粛省礼県',shortDesc:'錦紋明瞭でアントラキノン類高含有。抽出用粗粉対応。'}, ko:{name:'간쑤 리현 대황',badge:'전수대황',region:'간쑤성 리현',shortDesc:'금문이 선명하고 안트라퀴논 함량이 높아 추출 원료로 우수.'} } },
+      { slug:'hexi-gancao', category:'export', latin_name:'Glycyrrhiza uralensis', moq:'100kg', image_url:'', i18n:{ zh:{name:'河西甘草',badge:'甘草酸高含量',region:'甘肃河西走廊',shortDesc:'红皮紧密、甜度高，供应圆片、茶饮去皮甘草丁及100目精粉。'}, en:{name:'Gansu Licorice Root',badge:'High Glycyrrhizic Acid',region:'Hexi Corridor, Gansu',shortDesc:'Peeled/unpeeled slices, tea cuts (10-30 mesh) & fine powder.'}, ja:{name:'甘粛・河西カンゾウ（甘草）',badge:'高グリチルリチン酸',region:'甘粛省河西回廊',shortDesc:'甘味濃厚。スライス・ティーバッグ用カット対応。'}, ko:{name:'간쑤 허시 감초',badge:'고함량 글리시리진',region:'간쑤성 허시주랑',shortDesc:'단맛이 깊고 탈피 감초 정, 슬라이스, 미세분말 가공.'} } },
+      { slug:'minle-banlangen', category:'export', latin_name:'Isatis indigotica', moq:'100kg', image_url:'', i18n:{ zh:{name:'民乐板蓝根',badge:'祁连山冷凉区',region:'甘肃张掖·民乐',shortDesc:'雪水灌溉、病虫害少、农残本底极低，适合高标准药企与出口。'}, en:{name:'Minle Isatis Root',badge:'Low-Residue Zone',region:'Minle, Gansu',shortDesc:'Irrigated by glacial meltwater; naturally low pesticide background.'}, ja:{name:'甘粛・民楽バンランコン（板藍根）',badge:'低農薬残留',region:'甘粛省張掖市',shortDesc:'雪解け水で栽培された低残留農薬・輸出対応原料。'}, ko:{name:'간쑤 민러 판람근',badge:'저잔류 산지',region:'간쑤성 민러',shortDesc:'만년설 관개로 병충해가 적어 수출용 원료로 적합.'} } }
+    ];
+
+    let COAS = [
+      { batch_no:'BATCH-GS-DG2026', file_url:'', i18n:{ zh:{title:'岷县无硫当归片·批检样本',summary:'二氧化硫未检出｜47项禁用农残未检出',rows:[['二氧化硫(SO₂)','ChP 2331','≤10 mg/kg','未检出'],['47项禁用农残','GC/LC-MS','不得检出','全部合格'],['阿魏酸含量','HPLC','符合2025药典','达标']]}, en:{title:'Minxian Angelica·Batch COA',summary:'SO₂ ND | 47 Pesticides ND | Ferulic Acid Pass',rows:[['Sulfur Dioxide','ChP 2331','≤10 ppm','Not Detected'],['47 Pesticides','GC/LC-MS','Negative','PASS'],['Ferulic Acid','HPLC','ChP 2025 Spec','PASS']]}, ja:{title:'岷県トウキ・COAサンプル',summary:'二酸化硫黄不検出｜農薬47項目合格',rows:[['二酸化硫黄','ChP 2331','≤10 ppm','不検出'],['禁止農薬47項目','GC/LC-MS','不検出','合格'],['フェルラ酸','HPLC','薬典基準','合格']]}, ko:{title:'민현 당귀·COA 샘플',summary:'이산화황 불검출 | 금지농약 47종 불검출',rows:[['이산화황','ChP 2331','≤10 ppm','불검출'],['금지농약 47종','GC/LC-MS','불검출','적합'],['페룰산 함량','HPLC','약전 기준','적합']]} } },
+      { batch_no:'BATCH-GS-HQ2026', file_url:'', i18n:{ zh:{title:'陇西无硫黄芪片·批检样本',summary:'黄芪甲苷达标｜重金属Pb/Cd/As/Hg合格',rows:[['二氧化硫(SO₂)','ChP 2331','≤10 mg/kg','未检出'],['重金属(铅镉砷汞)','ICP-MS','符合USP/药典','全部合格'],['黄芪甲苷','HPLC','符合2025药典','达标']]}, en:{title:'Longxi Astragalus·Batch COA',summary:'Astragaloside IV Pass | Heavy Metals Pass',rows:[['Sulfur Dioxide','ChP 2331','≤10 ppm','Not Detected'],['Heavy Metals','ICP-MS','USP <232>','ALL PASS'],['Astragaloside IV','HPLC','ChP 2025 Spec','PASS']]}, ja:{title:'隴西オウギ・COAサンプル',summary:'アストラガロシドIV適合｜重金属基準内',rows:[['二酸化硫黄','ChP 2331','≤10 ppm','不検出'],['重金属4種','ICP-MS','USP/EP適合','合格'],['指標成分','HPLC','基準適合','合格']]}, ko:{title:'롱시 황기·COA 샘플',summary:'황기갑苷 적합 | 중금속 USP 기준 적합',rows:[['이산화황','ChP 2331','≤10 ppm','불검출'],['중금속 4종','ICP-MS','USP 기준','적합'],['지표성분','HPLC','약전 기준','적합']]} } },
+      { batch_no:'BATCH-GS-EX2026', file_url:'', i18n:{ zh:{title:'出口非辐照原料·批检样本',summary:'非辐照(Non-Irradiated)｜微生物符合欧美标准',rows:[['辐照筛查','EN 13751','非辐照','阴性合格'],['需氧菌总数','USP 2021','≤10,000 CFU/g','<1,200'],['大肠/沙门氏菌','USP 2022','不得检出','未检出']]}, en:{title:'Export Non-Irradiated·COA',summary:'Non-Irradiated | Micro USP/EP Pass',rows:[['Irradiation','EN 13751','Non-Irradiated','NEGATIVE'],['Total Plate Count','USP 2021','≤10,000 CFU/g','<1,200 PASS'],['E.coli/Salmonella','USP 2022','Absent','ABSENT']]}, ja:{title:'輸出用非照射原料·COA',summary:'非照射証明｜微生物欧州基準適合',rows:[['放射線照射検査','EN 13751','非照射','陰性合格'],['一般生菌数','USP 2021','≤10,000 CFU/g','<1,200'],['大腸菌/サルモネラ','USP 2022','陰性','不検出']]}, ko:{title:'수출용 비조사 원료·COA',summary:'비방사선(Non-Irradiated) | 미생물 적합',rows:[['방사선 조사','EN 13751','비조사','음성 적합'],['총호기성세균','USP 2021','≤10,000 CFU/g','<1,200'],['대장균/살모넬라','USP 2022','불검출','불검출']]} } }
+    ];
+
+    let DYNAMIC_ANN = {};
+    let SITE_CONTACT = {};
+
+    // ==================== 2. 四语完整翻译词典 ====================
+    const T = {
+      zh: {
+        banner:'甘肃定西产地直发（岷县 · 陇西 · 渭源）｜ 无硫加工 ｜ 符合 2025 版《中国药典》及出口 COA 标准',
+        brandName:'陇药源头', navHerbs:'核心品种', navQC:'质检与COA', navScenes:'合作场景', navFAQ:'采购问答', navCTA:'获取报价',
+        heroBadge:'GAP 合作基地 · 0 硫磺熏蒸 · 批批可查第三方检测报告',
+        heroTitle:'扎根甘肃核心产区，<br />直供<span class="text-emerald-800">真道地 · 无硫 · 可溯源</span>大宗药材',
+        heroDesc:'跳过多层流通市场。面向中药饮片厂、滋补电商、茶饮品牌及海外植物提取/汉方买家，直供岷县当归、陇西黄芪、渭源党参、礼县大黄等源头大货、无硫切片及超微粉定制。',
+        heroBtn1:'查看品种与规格详情', heroBtn2:'💬 咨询 AI 专业导购',
+        stat1:'亩高寒道地基地', stat2Val:'未检出', stat2:'二氧化硫（无硫）', stat3:'定西冷库常年现货', stat4:'寄样试单至整柜',
+        heroVisualTitle:'甘肃定西 · 高寒道地药材产地直供', heroVisualSub:'海拔 2,300m–2,800m ｜ 无硫自然风干 & 低温热风工艺',
+        cardMeta1Label:'合规执行标准', cardMeta1Val:'2025 版药典 / USP / EP', cardMeta2Label:'出口配套单证', cardMeta2Val:'COA / 植检证 / 原产地证',
+        catSub:'道地品种目录', catTitle:'甘肃核心道地药材与出口原料', catDesc:'点击“详情与溯源”可查看规格分级，点击“加入询价单”可批量获取今日实价。',
+        fAll:'全部', fRoot:'原药材', fSlice:'无硫切片', fExport:'丁粉/出口',
+        qcSub:'第三方批检背书', qcTitle:'无硫 · 低农残 · 检验报告预览 (COA)', qcDesc:'点击下方批次卡片查看详细检测指标（支持寄样盲测，大货按封样验收）。',
+        qcP1Title:'01. 全程无硫加工', qcP1Desc:'高寒风干与低温控湿烘干，二氧化硫残留远低于药典及食品标准。',
+        qcP2Title:'02. 对标 2025 版药典', qcP2Desc:'严控 47 项禁用农药残留及铅镉砷汞重金属，过药企及电商抽检。',
+        qcP3Title:'03. 净选干度不压秤', qcP3Desc:'色选去杂去芦头，水分严控在安全标准内，大货与封样一致。',
+        qcP4Title:'04. 无辐照出口灭菌', qcP4Desc:'支持纯物理蒸汽瞬时灭菌（Non-Irradiated），满足欧美日韩通关要求。',
+        scSub:'按采购场景精准交付', scTitle:'药企 · 滋补品牌 · 出口贸易商',
+        sc1Title:'饮片厂 / 制药企业', sc1Desc:'大宗统货、净选毛药与精分级货常年锁价保供，严格管控水分、灰分与指标成分。', sc1Foot:'配套：产地初加工证明 + 批检报告 + 专票',
+        sc2Title:'滋补电商 / 茶饮连锁', sc2Desc:'高颜值选装大货、汤料配伍、袋泡茶原料及罐装礼盒代工，48h 闪电寄样。', sc2Foot:'配套：SC 食品级资质 + 色选净货 + OEM贴牌',
+        sc3Title:'海外出口 / 植提与汉方', sc3Desc:'按目数切段/碎丁/超微粉，对标 USP/EP 标准，配套植检证、CO 及 SGS 检测。', sc3Foot:'配套：英文 COA + Non-Irradiated + FOB/DDP',
+        faqTitle:'采购与出口常见问题',
+        q1:'可以先寄样送检，合格后再下大货吗？', a1:'可以。常规规格均有定西冷库现货，支持寄送 500g–1kg 样品并附带批检报告，下单后样品费抵扣货款。',
+        q2:'如何确保发的是真甘肃道地货？', a2:'支持产地溯源与冷库现场视频连线验货，也欢迎亲赴岷县/陇西装车；合同明确约定产地与检测退赔条款。',
+        q3:'出口海外支持哪些贸易条款和单证？', a3:'支持 EXW、FOB、CIF 及空海运 DDP。提供英文 COA、植物检疫证书、原产地证及非辐照声明。',
+        rfqSub:'产地直供 · 2小时响应', rfqTitle:'获取今日实时报价单 / 申请寄样', rfqDesc:'填写邮箱即可自动收到对应语种的回执确认，产区负责人将在 2 小时内联系您。',
+        cartTitle:'已选入询价单的品种：', cartClear:'清空',
+        fRoleLabel:'您的采购身份 *', fNameLabel:'您的称呼 / 公司 *', fPhoneLabel:'手机 / 微信 / WhatsApp *', fEmailLabel:'邮箱（填了可自动收报价回执）',
+        fFormLabel:'需求加工形态', fNoteLabel:'具体规格与预计用量（选填）', fSubmit:'提交询价，获取今日实时报价与 COA',
+        tsHint:'安全校验（通过后 2 小时内免重复验证）：',
+        footerText:'58zy.vip 甘肃道地药材供应链｜岷县 · 陇西 · 渭源直供',
+        mobBtnAI:'💬 AI 导购客服', mobBtnRFQ:'📩 立即获取报价', floatAI:'💬 AI 药材导购',
+        aiTitle:'58zy.vip AI 药材采购顾问', aiSub:'7×24解答规格、MOQ、无硫工艺与出口单证', aiSend:'发送', aiPlaceholder:'输入您想问的药材、规格或出口问题...',
+        aiWelcome:'您好！我是 58zy.vip 甘肃道地药材采购顾问，请问您需要了解哪款药材的规格、MOQ起订量或无硫检测标准？',
+        aiChips:['岷县当归有哪些规格？','起订量MOQ是多少？','有无硫检测报告COA吗？','支持出口和寄样吗？'],
+        roles:['饮片厂 / 制药企业','滋补电商 / 茶饮品牌','药材批发商 / 餐饮供应链','外贸出口 / 植物提取原料'],
+        forms:['原药材（统货 / 选货）','无硫净选切片','切丁 / 打粉 / 茶包OEM','申请寄样先测（附COA）'],
+        btnDetail:'详情与溯源', btnAdd:'+ 加入询价', btnAdded:'✓ 已选入', btnCOA:'查看报告 →'
+      },
+      en: {
+        banner:'Direct from Dingxi, Gansu | 100% Sulfur-Free | ChP 2025 / USP / EP Compliant | Batch COA & Phyto Cert',
+        brandName:'Gansu Origin Herbs', navHerbs:'Botanicals', navQC:'QC & COA', navScenes:'Solutions', navFAQ:'Buyer FAQ', navCTA:'Get Quote',
+        heroBadge:'GAP Origin Farms · Sulfur-Free · Third-Party Lab Tested',
+        heroTitle:'Direct from Gansu Highlands:<br /><span class="text-emerald-800">Authentic, Sulfur-Free</span> Botanicals',
+        heroDesc:'Skip trading middlemen. Supplying whole roots, precision sulfur-free slices, T-cut tea bags, and mesh powders of Minxian Angelica, Longxi Astragalus, Codonopsis & Rhubarb for supplement brands and extractors.',
+        heroBtn1:'Explore Botanicals & Specs', heroBtn2:'💬 Ask AI Herb Advisor',
+        stat1:'Mu GAP Farms', stat2Val:'ND (<10ppm)', stat2:'Sulfur Dioxide (SO₂)', stat3:'Cold-Storage Stock', stat4:'Sample to FCL Container',
+        heroVisualTitle:'Dingxi, Gansu · High-Altitude Botanical Origin', heroVisualSub:'2,300m–2,800m Elevation | Sulfur-Free Air & Controlled Drying',
+        cardMeta1Label:'Standards', cardMeta1Val:'ChP 2025 / USP / EP', cardMeta2Label:'Export Docs', cardMeta2Val:'COA / Phyto Cert / CO',
+        catSub:'Authentic Botanical Catalog', catTitle:'Core Gansu Medicinal & Functional Roots', catDesc:'Click "Full Specs" for origin & SEO details, or add multiple items to your RFQ cart.',
+        fAll:'All', fRoot:'Whole Roots', fSlice:'Sulfur-Free Slices', fExport:'Cut / Powder / Export',
+        qcSub:'Third-Party Lab Verified', qcTitle:'Sulfur-Free · Low Pesticides · Sample Lab COAs', qcDesc:'Click any batch card to inspect lab test results. Pre-shipment blind sampling supported.',
+        qcP1Title:'01. 100% Sulfur-Free', qcP1Desc:'Natural highland air & controlled hot-air dehydration; zero sulfur fumigation.',
+        qcP2Title:'02. ChP 2025 & USP/EP', qcP2Desc:'Strict GAP control covering 47 banned pesticides and heavy metals (Pb, Cd, As, Hg).',
+        qcP3Title:'03. Standardized Moisture', qcP3Desc:'Color-sorted and cleaned; controlled moisture prevents mold during ocean freight.',
+        qcP4Title:'04. Non-Irradiated', qcP4Desc:'Steam-sterilized (HTST) botanicals available for strict US, EU, JP & KR customs.',
+        scSub:'Tailored Supply Chain', scTitle:'Built for Extractors, Brands & Global Importers',
+        sc1Title:'Extraction & Pharma', sc1Desc:'Consistent marker compound assays with full lot traceability and contract pricing.', sc1Foot:'Includes: Origin Traceability + Batch COA',
+        sc2Title:'Supplement & Tea Brands', sc2Desc:'Uniform 10–40 mesh tea cuts, 80–300 mesh powders, and fast 48h sample dispatch.', sc2Foot:'Includes: Custom Mesh + Steam Sterilization',
+        sc3Title:'Global Importers & Kampo', sc3Desc:'Full GC-MS/ICP-MS screening with customs docs for US, EU, Japan & Korea.', sc3Foot:'Includes: English COA + Phyto + FOB/DDP',
+        faqTitle:'Wholesale & Export FAQ',
+        q1:'Can we test a sample for potency and pesticides before bulk order?', a1:'Yes. 500g–1kg cold-storage samples ship within 48h with batch COA. Sample fees are credited back on bulk orders.',
+        q2:'How do you guarantee authentic Gansu origin?', a2:'Live video warehouse verification, origin lot codes, and SGS/Intertek inspection are all supported.',
+        q3:'What trade terms and export certificates do you offer?', a3:'EXW, FOB, CIF, and DDP. We supply English COA, Phytosanitary Certificate, Certificate of Origin, and Non-Irradiation statement.',
+        rfqSub:'Direct Origin · 2-Hour Reply', rfqTitle:'Request Live Quotation or Sample', rfqDesc:'Enter your email to receive an instant multilingual confirmation receipt and live price sheet within 2 hours.',
+        cartTitle:'Selected Items in RFQ:', cartClear:'Clear',
+        fRoleLabel:'Business Type *', fNameLabel:'Your Name / Company *', fPhoneLabel:'Phone / WhatsApp / WeChat *', fEmailLabel:'Email (For Auto Receipt & Price Sheet)',
+        fFormLabel:'Processing Spec', fNoteLabel:'Target Qty, Mesh & Destination Port (Optional)', fSubmit:'Submit RFQ for Today’s Quote & COA',
+        tsHint:'Security check (valid for 2 hours once verified):',
+        footerText:'58zy.vip Gansu Origin Herbs Supply Chain · Dingxi, Gansu, China',
+        mobBtnAI:'💬 AI Advisor', mobBtnRFQ:'📩 Request Quote', floatAI:'💬 AI Herb Advisor',
+        aiTitle:'58zy.vip AI Botanical Advisor', aiSub:'24/7 answers on specs, MOQ, COA & export docs', aiSend:'Send', aiPlaceholder:'Ask about MOQ, COA, specs, or shipping...',
+        aiWelcome:'Hello! I am the 58zy.vip Gansu Botanical Advisor. Ask me about our sulfur-free Dong Quai, Astragalus, MOQ, or export COA.',
+        aiChips:['What is your MOQ?','Do you have sulfur-free COA?','Can you ship samples?','Export terms FOB/DDP?'],
+        roles:['Dietary Supplement / Tea Brand','Botanical Extraction Lab','Kampo / TCM Distributor','Global Importer / Trader'],
+        forms:['Whole Dried Roots','Sulfur-Free Precision Slices','T-Cut / Powder / OEM','Request Sample + COA'],
+        btnDetail:'Full Specs', btnAdd:'+ Add RFQ', btnAdded:'✓ Added', btnCOA:'View COA →'
+      },
+      ja: {
+        banner:'中国甘粛省・産地直送（岷県・隴西・渭源）｜ 無硫黄加工 ｜ 日本・欧米基準の残農・重金属検査対応',
+        brandName:'甘粛・道地生薬', navHerbs:'取扱生薬', navQC:'品質・COA', navScenes:'導入事例', navFAQ:'よくある質問', navCTA:'見積依頼',
+        heroBadge:'GAP認定協力産地 · 無硫黄(Sulfur-Free) · ロット別COA提出',
+        heroTitle:'甘粛省高冷地から直送：<br /><span class="text-emerald-800">真正・無硫黄・トレーサブル</span>な生薬原料',
+        heroDesc:'中間流通を省き、漢方メーカー・健康茶ブランド・植物抽出企業様へ、甘粛省岷県当帰・隴西黄耆・渭源党参・礼県大黄の原根・スライス・粉末を直送いたします。',
+        heroBtn1:'生薬ラインナップを見る', heroBtn2:'💬 AI生薬コンシェルジュ',
+        stat1:'ムー GAP契約圃場', stat2Val:'不検出', stat2:'二酸化硫黄 (SO₂)', stat3:'産地低温倉庫在庫', stat4:'サンプル〜コンテナ対応',
+        heroVisualTitle:'中国甘粛省定西市・高冷地生薬産地', heroVisualSub:'標高2,300–2,800m ｜ 無硫黄自然乾燥＆低温熱風乾燥',
+        cardMeta1Label:'準拠規格', cardMeta1Val:'中国薬典2025 / USP / EP', cardMeta2Label:'輸出書類', cardMeta2Val:'COA / 植物検疫証 / CO',
+        catSub:'道地生薬カタログ', catTitle:'甘粛省主力生薬・加工原料一覧', catDesc:'「詳細・規格」で産地情報や成分指標を確認し、「見積に追加」で一括見積が可能です。',
+        fAll:'すべて', fRoot:'原形生薬', fSlice:'無硫黄刻み', fExport:'粉砕・輸出用',
+        qcSub:'第三者機関検査済み', qcTitle:'無硫黄・低残留農薬・COA分析証明書サンプル', qcDesc:'各カードをクリックすると検査項目をご確認いただけます。',
+        qcP1Title:'01. 完全無硫黄処理', qcP1Desc:'硫黄燻蒸を一切行わず、高冷地での自然乾燥と低温乾燥を採用。',
+        qcP2Title:'02. 厳格な農薬・重金属管理', qcP2Desc:'禁止農薬47項目および重金属(Pb/Cd/As/Hg)をロット毎に検査。',
+        qcP3Title:'03. 水分管理・精選加工', qcP3Desc:'色彩選別機による異物除去と厳格な水分管理で輸送中のカビを防止。',
+        qcP4Title:'04. 非照射蒸気殺菌対応', qcP4Desc:'Non-Irradiated（非照射）蒸気殺菌により日本・欧米通関に対応。',
+        scSub:'業態別ソリューション', scTitle:'製薬・健康食品・商社様向け供給体制',
+        sc1Title:'漢方・製薬メーカー様', sc1Desc:'指標成分の安定供給と年間価格契約、ロット別トレーサビリティに対応。', sc1Foot:'対応：産地証明 + ロット別COA',
+        sc2Title:'健康茶・サプリブランド様', sc2Desc:'10–40メッシュのティーカットや微粉末加工、48時間以内のサンプル発送。', sc2Foot:'対応：粒度指定 + 蒸気殺菌',
+        sc3Title:'輸入商社・OEM企業様', sc3Desc:'GC-MS/ICP-MS検査および植物検疫証明書・原産地証明書の完備。', sc3Foot:'対応：英文COA + FOB/CIF/DDP',
+        faqTitle:'お取引に関するよくある質問',
+        q1:'本発注前にサンプルで成分や残留農薬を検査できますか？', a1:'はい、可能です。500g〜1kgの在庫サンプルを48時間以内にCOA付きで発送いたします。',
+        q2:'本当に甘粛省の道地生薬である保証はありますか？', a2:'産地倉庫のリアルタイム動画確認やSGS/Intertek等の第三者検品に完全対応しております。',
+        q3:'対応可能な貿易条件と書類を教えてください。', a3:'EXW・FOB・CIF・DDPに対応し、英文COA・植物検疫証明書・原産地証明書・非照射証明書を発行します。',
+        rfqSub:'産地直送・2時間以内返信', rfqTitle:'本日のお見積り・サンプル請求', rfqDesc:'メールアドレスをご入力いただくと、日本語の受付確認メールが自動送信されます。',
+        cartTitle:'見積リストに追加済みの品目：', cartClear:'クリア',
+        fRoleLabel:'業種区分 *', fNameLabel:'お名前 / 貴社名 *', fPhoneLabel:'電話番号 / WhatsApp / WeChat *', fEmailLabel:'メールアドレス（自動返信受信用）',
+        fFormLabel:'ご希望の加工形態', fNoteLabel:'数量・メッシュ・仕向地など（任意）', fSubmit:'見積・COAサンプルを請求する',
+        tsHint:'セキュリティ確認（認証後2時間は再入力不要）：',
+        footerText:'58zy.vip 甘粛省道地生薬サプライチェーン｜中国甘粛省定西市',
+        mobBtnAI:'💬 AI相談', mobBtnRFQ:'📩 見積依頼', floatAI:'💬 AI生薬相談',
+        aiTitle:'58zy.vip AI生薬アドバイザー', aiSub:'規格・MOQ・無硫黄COA・輸出書類を24時間ご案内', aiSend:'送信', aiPlaceholder:'MOQやCOA、加工規格について質問する...',
+        aiWelcome:'こんにちは！58zy.vip 甘粛道地生薬アドバイザーです。当帰・黄耆の規格、MOQ（50kg〜）、COAについてお気軽にご質問ください。',
+        aiChips:['MOQは何kgからですか？','無硫黄のCOAはありますか？','サンプル発送は可能ですか？','日本へのDDP発送は対応可？'],
+        roles:['漢方・製薬メーカー','健康茶・サプリメントブランド','生薬卸売・輸入商社','抽出・食品加工メーカー'],
+        forms:['原形生薬','無硫黄スライス','ティーカット / 粉末加工','サンプル + COA請求'],
+        btnDetail:'詳細・規格', btnAdd:'+ 見積追加', btnAdded:'✓ 追加済', btnCOA:'COAを見る →'
+      },
+      ko: {
+        banner:'중국 간쑤성 산지 직공급 (민현·롱시·위원) | 무유황 가공 | 2025 약전 및 수출 COA 기준 충족',
+        brandName:'간쑤 도지약재', navHerbs:'취급 품목', navQC:'품질·COA', navScenes:'공급 솔루션', navFAQ:'자주 묻는 질문', navCTA:'견적 문의',
+        heroBadge:'GAP 산지 직영 · 무유황(Sulfur-Free) · 제3자 시험성적서(COA) 완비',
+        heroTitle:'간쑤성 고산지대 직송:<br /><span class="text-emerald-800">정품 도지·무유황·이력추적</span> 한약재',
+        heroDesc:'중간 유통을 거치지 않고 제약사, 건강기능식품 브랜드, 한방차 및 추출 원료 기업에 민현 당귀, 롱시 황기, 위원 당삼, 리현 대황의 원물, 무유황 절편 및 분말을 직공급합니다.',
+        heroBtn1:'품목 및 규격 보기', heroBtn2:'💬 AI 약재 상담하기',
+        stat1:'무(畝) GAP 계약 재배', stat2Val:'불검출', stat2:'이산화황 (SO₂)', stat3:'산지 저온창고 재고', stat4:'샘플~컨테이너 수출',
+        heroVisualTitle:'중국 간쑤성 딩시 · 고산 도지약재 산지', heroVisualSub:'해발 2,300–2,800m | 무유황 자연건조 & 저온 열풍건조',
+        cardMeta1Label:'품질 기준', cardMeta1Val:'ChP 2025 / USP / EP', cardMeta2Label:'수출 서류', cardMeta2Val:'COA / 식물검역증 / CO',
+        catSub:'도지약재 카탈로그', catTitle:'간쑤성 핵심 한약재 및 수출 원료', catDesc:'"상세 규격"에서 원산지 및 성분 지표를 확인하고 여러 품목을 견적서에 담아보세요.',
+        fAll:'전체', fRoot:'원물', fSlice:'무유황 절편', fExport:'분말·수출용',
+        qcSub:'공인 시험기관 검증', qcTitle:'무유황 · 저잔류농약 · COA 성적서 미리보기', qcDesc:'아래 카드를 클릭하시면 상세 시험 항목을 확인하실 수 있습니다.',
+        qcP1Title:'01. 100% 무유황 가공', qcP1Desc:'유황 훈증을 일절 하지 않으며 고산 자연풍건과 저온 건조를 사용합니다.',
+        qcP2Title:'02. 엄격한 농약·중금속 관리', qcP2Desc:'금지농약 47종 및 중금속(Pb/Cd/As/Hg) 전 항목을 철저히 관리합니다.',
+        qcP3Title:'03. 정선 및 수분 관리', qcP3Desc:'색채 선별 및 노두 제거 후 안전한 수분 함량으로 해상 운송 시 변질을 방지합니다.',
+        qcP4Title:'04. 비방사선 살균 수출', qcP4Desc:'Non-Irradiated 증기 살균 처리로 한국 및 구미 통관 기준을 충족합니다.',
+        scSub:'맞춤형 공급 체계', scTitle:'제약사 · 건강식품 브랜드 · 무역상 맞춤 납품',
+        sc1Title:'한방·제약 제조사', sc1Desc:'지표 성분 균일성 유지 및 연간 단가 계약, 배치별 추적 관리 지원.', sc1Foot:'제공: 원산지 증명 + 배치 COA',
+        sc2Title:'한방차·건강식품 브랜드', sc2Desc:'10–40메시 티백 컷, 80–300메시 미세 분말 및 48시간 내 샘플 발송.', sc2Foot:'제공: 맞춤 메시 + 증기 살균',
+        sc3Title:'글로벌 수입·OEM 기업', sc3Desc:'GC-MS/ICP-MS 검사 및 식물검역증, 원산지증명서 등 통관 서류 완비.', sc3Foot:'제공: 영문 COA + FOB/DDP',
+        faqTitle:'도매 및 수출 자주 묻는 질문',
+        q1:'대량 주문 전 샘플로 성분과 잔류농약을 먼저 검사할 수 있나요?', a1:'네, 가능합니다. 500g~1kg 재고 샘플을 COA와 함께 48시간 내 발송해 드립니다.',
+        q2:'간쑤성 정품 도지약재임을 어떻게 보장하나요?', a2:'산지 저온창고 실시간 화상 검수 및 SGS/Intertek 제3자 검품을 모두 지원합니다.',
+        q3:'수출 시 어떤 무역 조건과 서류를 지원하나요?', a3:'EXW, FOB, CIF, DDP를 지원하며 영문 COA, 식물검역증, 원산지증명서(CO)를 제공합니다.',
+        rfqSub:'산지 직공급 · 2시간 내 회신', rfqTitle:'당일 산지 견적서 / 샘플 신청', rfqDesc:'이메일을 입력하시면 한국어 접수 확인 메일이 자동 발송되며 2시간 내 연락드립니다.',
+        cartTitle:'견적서에 담긴 품목:', cartClear:'비우기',
+        fRoleLabel:'업체 유형 *', fNameLabel:'성함 / 회사명 *', fPhoneLabel:'연락처 / WhatsApp / 위챗 *', fEmailLabel:'이메일 (자동 회신 및 견적서 수신용)',
+        fFormLabel:'요청 가공 형태', fNoteLabel:'예상 수량, 규격 및 도착 항구 (선택)', fSubmit:'견적 및 COA 성적서 요청하기',
+        tsHint:'보안 확인 (1회 인증 시 2시간 동안 재인증 면제):',
+        footerText:'58zy.vip 간쑤성 도지약재 공급망 | 중국 간쑤성 딩시',
+        mobBtnAI:'💬 AI 상담', mobBtnRFQ:'📩 견적 문의', floatAI:'💬 AI 약재 상담',
+        aiTitle:'58zy.vip AI 약재 구매 어드바이저', aiSub:'규격, MOQ, 무유황 COA 및 수출 서류 24시간 안내', aiSend:'전송', aiPlaceholder:'MOQ, COA 성적서, 가공 규격을 질문하세요...',
+        aiWelcome:'안녕하세요! 58zy.vip 간쑤 도지약재 상담원입니다. 당귀, 황기 규격이나 MOQ(50kg~), 수출 COA에 대해 편하게 물어보세요.',
+        aiChips:['MOQ 최소 주문량은?','무유황 COA가 있나요?','샘플 발송 가능한가요?','한국 DDP 운송 되나요?'],
+        roles:['한약재/제약 제조사','건강기능식품/차 브랜드','약재 도매/수입 무역상','추출 원료 가공 기업'],
+        forms:['원물 건재','무유황 정선 절편','티백 컷 / 분말 / OEM','샘플 + COA 먼저 신청'],
+        btnDetail:'상세 규격', btnAdd:'+ 견적 담기', btnAdded:'✓ 담김', btnCOA:'COA 보기 →'
+      }
+    };
+
+    // ==================== 3. 语言自动跟随系统 + 手动覆盖 ====================
+    function detectSystemLang() {
+      const sys = (navigator.languages && navigator.languages[0]) || navigator.language || 'en';
+      const low = sys.toLowerCase();
+      if (low.startsWith('zh')) return 'zh';
+      if (low.startsWith('ja')) return 'ja';
+      if (low.startsWith('ko')) return 'ko';
+      return 'en';
+    }
+
+    function initLanguage() {
+      const urlLang = new URLSearchParams(window.location.search).get('lang');
+      const saved = localStorage.getItem(USER_LANG_KEY);
+      if (['zh', 'en', 'ja', 'ko'].includes(urlLang)) {
+        LANG = urlLang;
+        document.getElementById('langSelect').value = urlLang;
+      } else if (saved && ['zh', 'en', 'ja', 'ko'].includes(saved)) {
+        LANG = saved;
+        document.getElementById('langSelect').value = saved;
+      } else {
+        LANG = detectSystemLang();
+        document.getElementById('langSelect').value = 'auto';
+      }
+    }
+
+    function onUserSelectLang(val) {
+      if (val === 'auto') {
+        localStorage.removeItem(USER_LANG_KEY);
+        LANG = detectSystemLang();
+      } else {
+        localStorage.setItem(USER_LANG_KEY, val);
+        LANG = val;
+      }
+      applyLanguage();
+    }
+
+    function applyLanguage() {
+      const t = T[LANG] || T.en;
+      document.documentElement.lang = LANG === 'zh' ? 'zh-CN' : LANG;
+
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const k = el.dataset.i18n;
+        if (t[k]) el.innerHTML = t[k];
+      });
+
+      document.getElementById('topBanner').textContent = (DYNAMIC_ANN[LANG] && DYNAMIC_ANN[LANG].trim()) ? DYNAMIC_ANN[LANG] : t.banner;
+      document.getElementById('aiInput').placeholder = t.aiPlaceholder;
+
+      const roleSel = document.getElementById('buyerRole');
+      roleSel.innerHTML = `<option value="">--</option>` + t.roles.map(r => `<option value="${esc(r)}">${esc(r)}</option>`).join('');
+      document.getElementById('processForm').innerHTML = t.forms.map(f => `<option value="${esc(f)}">${esc(f)}</option>`).join('');
+
+      document.getElementById('aiQuickChips').innerHTML = t.aiChips.map(c =>
+        `<button type="button" onclick="quickAskAI('${esc(c)}')" class="px-3 py-1.5 rounded-full bg-white border border-stone-300 text-stone-700 shrink-0 hover:border-emerald-700">${esc(c)}</button>`
+      ).join('');
+
+      if (!document.getElementById('aiMessages').children.length) {
+        appendAIMsg('bot', t.aiWelcome);
+      }
+
+      renderContactFooter();
+      renderHerbs();
+      renderCOAs();
+      renderCart();
+    }
+
+    // ==================== 4. 从 D1 后端拉取实时数据 & Turnstile 2小时状态 ====================
+    async function bootstrapFromServer() {
+      try {
+        const pass = localStorage.getItem(PASS_KEY) || '';
+        const res = await fetch('/api/public/bootstrap', { headers: pass ? { 'X-Visitor-Pass': pass } : {} });
+        const data = await res.json();
+        if (!data.ok) return;
+
+        if (data.products && data.products.length > 0) {
+          PRODUCTS = data.products.map(p => ({ ...p, i18n: safeParse(p.i18n_json, {}) }));
+        }
+        if (data.coas && data.coas.length > 0) {
+          COAS = data.coas.map(c => ({ ...c, i18n: safeParse(c.i18n_json, {}) }));
+        }
+        (data.settings || []).forEach(s => {
+          if (s.key === 'announcement') DYNAMIC_ANN = safeParse(s.value, {});
+          if (s.key === 'site_contact') SITE_CONTACT = safeParse(s.value, {});
+        });
+
+        TURNSTILE_SITE_KEY = data.turnstile_site_key || '';
+        VISITOR_PASS_VALID = !!data.visitor_pass_valid;
+        if (!VISITOR_PASS_VALID) localStorage.removeItem(PASS_KEY);
+
+        applyLanguage();
+        setupTurnstileIfNeeded();
+
+        // 若直接访问 /herbs/xxx 网址，自动打开对应品种详情
+        const m = window.location.pathname.match(/^\/herbs\/([^\/]+)/);
+        if (m) openDetail(m[1]);
+      } catch (_) {}
+    }
+
+    function setupTurnstileIfNeeded() {
+      if (!TURNSTILE_SITE_KEY || VISITOR_PASS_VALID) {
+        document.getElementById('rfqTurnstileWrap').classList.add('hidden');
+        document.getElementById('aiTurnstileWrap').classList.add('hidden');
+        return;
+      }
+      document.getElementById('rfqTurnstileWrap').classList.remove('hidden');
+      document.getElementById('aiTurnstileWrap').classList.remove('hidden');
+
+      if (!TS_LOADED) {
+        TS_LOADED = true;
+        const s = document.createElement('script');
+        s.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?onload=onTurnstileReady&render=explicit';
+        s.async = true;
+        document.head.appendChild(s);
+      }
+    }
+
+    window.onTurnstileReady = function() {
+      if (!window.turnstile || !TURNSTILE_SITE_KEY) return;
+      if (document.getElementById('rfqTurnstileBox').innerHTML === '') {
+        window.turnstile.render('#rfqTurnstileBox', {
+          sitekey: TURNSTILE_SITE_KEY,
+          callback: (token) => { TS_TOKEN_RFQ = token; verifyPassQuietly(token); }
+        });
+      }
+      if (document.getElementById('aiTurnstileBox').innerHTML === '') {
+        window.turnstile.render('#aiTurnstileBox', {
+          sitekey: TURNSTILE_SITE_KEY,
+          callback: (token) => { TS_TOKEN_AI = token; verifyPassQuietly(token); }
+        });
+      }
+    };
+
+    async function verifyPassQuietly(token) {
+      try {
+        const res = await fetch('/api/public/verify-turnstile', {
+          method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ turnstile_token: token })
+        });
+        const data = await res.json();
+        if (data.ok && data.visitor_pass) {
+          localStorage.setItem(PASS_KEY, data.visitor_pass);
+          VISITOR_PASS_VALID = true;
+          setupTurnstileIfNeeded();
+        }
+      } catch (_) {}
+    }
+
+    // ==================== 5. 渲染产品、COA、联系方式 ====================
+    function renderHerbs() {
+      const t = T[LANG] || T.en;
+      const filtered = PRODUCTS.filter(p => FILTER === 'all' || p.category === FILTER);
+      document.getElementById('herbGrid').innerHTML = filtered.map(p => {
+        const info = p.i18n[LANG] || p.i18n.zh || p.i18n.en || {};
+        const inCart = CART.has(p.slug);
+        return `
+          <article class="bg-white rounded-2xl border border-stone-200 overflow-hidden flex flex-col justify-between shadow-sm hover:shadow-md transition">
+            <div>
+              <div class="aspect-[4/3] bg-stone-100 flex flex-col items-center justify-center p-4 text-center border-b border-stone-100 relative overflow-hidden">
+                <span class="absolute top-3 left-3 z-10 px-2.5 py-1 rounded-md bg-emerald-100 text-emerald-900 text-[11px] font-bold">${esc(info.badge || '')}</span>
+                ${p.image_url
+                  ? `<img src="${esc(p.image_url)}" alt="${esc(info.name)}" loading="lazy" class="w-full h-full object-cover" />`
+                  : `<div class="text-xs font-semibold text-stone-400">${esc(info.name || p.slug)}</div><div class="text-[11px] text-stone-400 italic mt-1">${esc(p.latin_name)}</div>`
+                }
+              </div>
+              <div class="p-5">
+                <div class="text-xs text-emerald-800 font-semibold">${esc(info.region || '')}</div>
+                <h3 class="font-bold text-lg text-stone-900 mt-0.5">${esc(info.name || p.slug)}</h3>
+                <p class="text-xs text-stone-500 mt-1.5 leading-relaxed">${esc(info.shortDesc || '')}</p>
+                <div class="mt-3 pt-3 border-t border-stone-100 flex justify-between text-xs">
+                  <span class="text-stone-500 italic">${esc(p.latin_name)}</span>
+                  <span class="font-bold text-emerald-800">MOQ ${esc(p.moq)}</span>
+                </div>
+              </div>
+            </div>
+            <div class="px-5 pb-5 grid grid-cols-2 gap-2.5">
+              <button onclick="openDetail('${esc(p.slug)}')" class="py-2.5 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-800 text-xs font-bold">${t.btnDetail}</button>
+              <button onclick="toggleCart('${esc(p.slug)}')" class="py-2.5 rounded-xl border text-xs font-bold transition ${inCart ? 'bg-emerald-800 border-emerald-800 text-white' : 'border-emerald-800 text-emerald-800 hover:bg-emerald-800 hover:text-white'}">${inCart ? t.btnAdded : t.btnAdd}</button>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function renderCOAs() {
+      const t = T[LANG] || T.en;
+      document.getElementById('coaCardGrid').innerHTML = COAS.map((c, idx) => {
+        const info = c.i18n[LANG] || c.i18n.zh || c.i18n.en || {};
+        return `
+          <div onclick="openCOA(${idx})" class="cursor-pointer p-5 rounded-2xl bg-emerald-900/70 hover:bg-emerald-900 border border-emerald-700/80 transition flex flex-col justify-between">
+            <div>
+              <div class="flex justify-between text-xs text-amber-300 font-mono mb-2">
+                <span>${esc(c.batch_no)}</span>
+                <span class="px-2 py-0.5 rounded bg-emerald-800 text-emerald-100 font-sans font-bold">PASS</span>
+              </div>
+              <h3 class="font-bold text-base text-white">${esc(info.title || c.batch_no)}</h3>
+              <p class="text-xs text-emerald-200/80 mt-2">${esc(info.summary || '')}</p>
+            </div>
+            <div class="mt-4 pt-3 border-t border-emerald-800 text-xs font-bold text-amber-300 text-right">${t.btnCOA}</div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderContactFooter() {
+      const parts = [];
+      if (SITE_CONTACT.phone) parts.push(`📞 ${esc(SITE_CONTACT.phone)}`);
+      if (SITE_CONTACT.wechat) parts.push(`WeChat: ${esc(SITE_CONTACT.wechat)}`);
+      if (SITE_CONTACT.whatsapp) parts.push(`<a href="https://wa.me/${esc(SITE_CONTACT.whatsapp)}" target="_blank" class="text-emerald-800 underline">WhatsApp: +${esc(SITE_CONTACT.whatsapp)}</a>`);
+      if (SITE_CONTACT.email) parts.push(`Email: ${esc(SITE_CONTACT.email)}`);
+      document.getElementById('footerContactLine').innerHTML = parts.join(' &nbsp;|&nbsp; ');
+    }
+
+    function openDetail(slug) {
+      const p = PRODUCTS.find(x => x.slug === slug);
+      if (!p) return;
+      const info = p.i18n[LANG] || p.i18n.zh || p.i18n.en || {};
+      const t = T[LANG] || T.en;
+      const inCart = CART.has(p.slug);
+      document.getElementById('detailUrlSlug').textContent = `https://58zy.vip/herbs/${p.slug}`;
+      document.getElementById('detailBody').innerHTML = `
+        <div class="space-y-4">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-900 text-xs font-bold">${esc(info.badge || '')}</span>
+            <span class="text-xs font-bold text-emerald-800">${esc(info.region || '')}</span>
+          </div>
+          <h2 class="text-2xl font-extrabold text-stone-900">${esc(info.name || p.slug)}</h2>
+          <div class="text-xs italic text-stone-500">${esc(p.latin_name)} · MOQ ${esc(p.moq)}</div>
+          <p class="text-sm text-stone-600 leading-relaxed">${esc(info.shortDesc || '')}</p>
+          <div class="pt-3 flex flex-wrap gap-3">
+            <button onclick="toggleCart('${esc(p.slug)}'); openDetail('${esc(p.slug)}');" class="flex-1 py-3 px-4 rounded-xl bg-emerald-800 text-white text-sm font-bold">${inCart ? t.btnAdded : t.btnAdd}</button>
+            <a href="#rfq" onclick="closeModal('detailModal')" class="py-3 px-5 rounded-xl bg-stone-100 text-stone-800 text-sm font-bold">${t.navCTA}</a>
+          </div>
+        </div>
+      `;
+      document.getElementById('detailModal').classList.remove('hidden');
+    }
+
+    function openCOA(idx) {
+      const c = COAS[idx];
+      if (!c) return;
+      const info = c.i18n[LANG] || c.i18n.zh || c.i18n.en || {};
+      document.getElementById('coaModalTitle').textContent = `${info.title || c.batch_no} (${c.batch_no})`;
+      const rowsHtml = (info.rows || []).map(r => `
+        <tr>
+          <td class="p-2.5 border border-stone-200 font-semibold">${esc(r[0])}</td>
+          <td class="p-2.5 border border-stone-200 font-mono text-stone-500">${esc(r[1])}</td>
+          <td class="p-2.5 border border-stone-200">${esc(r[2])}</td>
+          <td class="p-2.5 border border-stone-200 font-bold text-emerald-700">${esc(r[3])}</td>
+        </tr>
+      `).join('');
+      document.getElementById('coaModalBody').innerHTML = `
+        <div class="overflow-x-auto"><table class="w-full text-xs text-left border-collapse"><tbody>${rowsHtml}</tbody></table></div>
+        ${c.file_url ? `<div class="mt-4"><a href="${esc(c.file_url)}" target="_blank" class="text-xs font-bold text-emerald-800 underline">查看原件扫描件 ↗</a></div>` : ''}
+      `;
+      document.getElementById('coaModal').classList.remove('hidden');
+    }
+
+    // ==================== 6. 询价车与真实提交入库 ====================
+    function setFilter(cat, btn) {
+      FILTER = cat;
+      document.querySelectorAll('.herb-filter').forEach(b => {
+        b.classList.remove('bg-emerald-800', 'text-white');
+        b.classList.add('bg-white', 'border', 'border-stone-200', 'text-stone-700');
+      });
+      btn.classList.remove('bg-white', 'border', 'border-stone-200', 'text-stone-700');
+      btn.classList.add('bg-emerald-800', 'text-white');
+      renderHerbs();
+    }
+
+    function toggleCart(slug) {
+      if (CART.has(slug)) CART.delete(slug);
+      else CART.add(slug);
+      renderHerbs();
+      renderCart();
+    }
+
+    function renderCart() {
+      const box = document.getElementById('herbCartBox');
+      const list = document.getElementById('herbCartList');
+      const badge = document.getElementById('navHerbCount');
+      list.innerHTML = '';
+      if (!CART.size) { box.classList.add('hidden'); badge.classList.add('hidden'); return; }
+      box.classList.remove('hidden');
+      badge.classList.remove('hidden');
+      badge.textContent = CART.size;
+      CART.forEach(slug => {
+        const p = PRODUCTS.find(x => x.slug === slug);
+        const info = p?.i18n[LANG] || p?.i18n.zh || {};
+        const li = document.createElement('li');
+        li.textContent = `• ${info.name || slug} (${p?.latin_name || ''})`;
+        list.appendChild(li);
+      });
+    }
+
+    function clearHerbCart() { CART.clear(); renderHerbs(); renderCart(); }
+
+    async function submitHerbRFQ(e) {
+      e.preventDefault();
+      const btn = document.getElementById('rfqSubmitBtn');
+      const okBox = document.getElementById('herbSuccess');
+      const errBox = document.getElementById('herbError');
+      okBox.classList.add('hidden'); errBox.classList.add('hidden');
+      btn.disabled = true;
+
+      const selectedNames = Array.from(CART).map(s => {
+        const p = PRODUCTS.find(x => x.slug === s);
+        return p?.i18n[LANG]?.name || p?.i18n.zh?.name || s;
+      }).join(', ');
+
+      try {
+        const pass = localStorage.getItem(PASS_KEY) || '';
+        const res = await fetch('/api/public/inquiry', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', ...(pass ? { 'X-Visitor-Pass': pass } : {}) },
+          body: JSON.stringify({
+            lang: LANG,
+            buyer_role: document.getElementById('buyerRole').value,
+            customer_name: document.getElementById('contactName').value,
+            customer_phone: document.getElementById('contactPhone').value,
+            customer_email: document.getElementById('contactEmail').value,
+            products_selected: selectedNames,
+            process_form: document.getElementById('processForm').value,
+            message: document.getElementById('herbNotes').value,
+            utm_source: new URLSearchParams(window.location.search).get('utm_source') || 'direct',
+            hp_trap: document.getElementById('hpTrap').value,
+            turnstile_token: TS_TOKEN_RFQ
+          })
+        });
+        const data = await res.json();
+        if (!res.ok || !data.ok) {
+          if (data.need_turnstile) { localStorage.removeItem(PASS_KEY); VISITOR_PASS_VALID = false; setupTurnstileIfNeeded(); }
+          throw new Error(data.error || 'Submit failed');
+        }
+        if (data.visitor_pass) {
+          localStorage.setItem(PASS_KEY, data.visitor_pass);
+          VISITOR_PASS_VALID = true;
+          setupTurnstileIfNeeded();
+        }
+        okBox.textContent = LANG === 'zh'
+          ? `✓ 提交成功（编号 #${data.inquiry_id}）！产区团队已收到通知，若您填写了邮箱，可立即查收确认回执。`
+          : `✓ Inquiry #${data.inquiry_id} submitted! Our team has been notified and will reply within 2 business hours.`;
+        okBox.classList.remove('hidden');
+        e.target.reset();
+      } catch (err) {
+        errBox.textContent = err.message;
+        errBox.classList.remove('hidden');
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    // ==================== 7. AI 导购客服对话 ====================
+    function openAIChat() { document.getElementById('aiChatModal').classList.remove('hidden'); }
+    function closeModal(id) { document.getElementById(id).classList.add('hidden'); }
+    function toggleMobileMenu() { document.getElementById('mobileNav').classList.toggle('hidden'); }
+
+    function quickAskAI(text) {
+      document.getElementById('aiInput').value = text;
+      sendAIChat(new Event('submit'));
+    }
+
+    function appendAIMsg(role, text) {
+      const box = document.getElementById('aiMessages');
+      const div = document.createElement('div');
+      div.className = role === 'user' ? 'flex justify-end' : 'flex justify-start';
+      div.innerHTML = `<div class="max-w-[85%] px-3.5 py-2.5 rounded-2xl text-xs sm:text-sm leading-relaxed whitespace-pre-wrap ${role === 'user' ? 'bg-emerald-800 text-white' : 'bg-white border border-stone-200 text-stone-800'}">${esc(text)}</div>`;
+      box.appendChild(div);
+      box.scrollTop = box.scrollHeight;
+    }
+
+    async function sendAIChat(e) {
+      e.preventDefault();
+      const inp = document.getElementById('aiInput');
+      const q = inp.value.trim();
+      if (!q) return;
+      inp.value = '';
+      appendAIMsg('user', q);
+
+      const btn = document.getElementById('aiSendBtn');
+      btn.disabled = true;
+      try {
+        const pass = localStorage.getItem(PASS_KEY) || '';
+        const res = await fetch('/api/public/ai-chat', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', ...(pass ? { 'X-Visitor-Pass': pass } : {}) },
+          body: JSON.stringify({ question: q, lang: LANG, turnstile_token: TS_TOKEN_AI })
+        });
+        const data = await res.json();
+        if (!res.ok || !data.ok) {
+          if (data.need_turnstile) { localStorage.removeItem(PASS_KEY); VISITOR_PASS_VALID = false; setupTurnstileIfNeeded(); }
+          appendAIMsg('bot', data.error || 'Busy, please try again.');
+          return;
+        }
+        if (data.visitor_pass) {
+          localStorage.setItem(PASS_KEY, data.visitor_pass);
+          VISITOR_PASS_VALID = true;
+          setupTurnstileIfNeeded();
+        }
+        appendAIMsg('bot', data.reply);
+      } catch {
+        appendAIMsg('bot', 'Network error, please submit the RFQ form below.');
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    function safeParse(s, fb) { try { return s ? JSON.parse(s) : fb; } catch { return fb; } }
+    function esc(s) { return String(s ?? '').replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m])); }
+
+    // 启动初始化
+    initLanguage();
+    applyLanguage();
+    bootstrapFromServer();
+  </script>
+</body>
+</html>
